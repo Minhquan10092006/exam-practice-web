@@ -212,6 +212,55 @@
             box-shadow: 0 10px 24px rgba(37, 99, 235, 0.1);
         }
 
+        /* Flagship PDF Drag & Drop Studio Zone */
+        .pdf-dropzone {
+            border: 2px dashed var(--border-accent);
+            background: rgba(37, 99, 235, 0.03);
+            border-radius: 16px;
+            padding: 24px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .pdf-dropzone:hover,
+        .pdf-dropzone.drag-over {
+            border-color: var(--accent-1);
+            background: rgba(37, 99, 235, 0.08);
+            transform: scale(1.01);
+        }
+
+        .pill-count-btn {
+            padding: 6px 12px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid var(--border-primary);
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .pill-count-btn.active {
+            background: var(--accent-1);
+            color: #fff;
+            border-color: var(--accent-1);
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+        }
+
+        .kbd-key {
+            display: inline-block;
+            padding: 2px 7px;
+            font-size: 11px;
+            font-weight: 600;
+            border-radius: 6px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-primary);
+            color: var(--text-secondary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
         .cyber-font {
             font-family: 'Be Vietnam Pro', sans-serif !important;
             letter-spacing: -0.02em;
@@ -1558,65 +1607,116 @@
         <!-- ============================================================
              HOME SECTION
              ============================================================ -->
-        <section id="section-home" class="app-section section-visible text-center">
-            <!-- EDUQUIZ-STYLE CLEAN HERO + SEARCH -->
-            <div class="max-w-3xl mx-auto pt-2 pb-8">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-4"
-                    style="background:rgba(37,99,235,0.1);color:var(--accent-1);border:1px solid var(--border-accent);">
-                    🎓 Nền tảng ôn thi đại học & tạo đề từ PDF bằng AI
-                </div>
-                <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4 leading-tight"
-                    style="color:var(--text-primary)">
-                    Ôn thi trắc nghiệm thông minh,
-                    <span style="background:var(--gradient-2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">đạt điểm A dễ dàng</span>
-                </h1>
-                <p class="text-sm md:text-base max-w-2xl mx-auto mb-6" style="color:var(--text-secondary)">
-                    Tìm kiếm bộ đề học phần, tải lên tài liệu PDF thành phòng thi thử trong 10 giây và gửi link cho cả lớp cùng ôn.
-                </p>
+        <section id="section-home" class="app-section section-visible text-left">
+            <!-- FLAGSHIP 2-COLUMN HERO: EDUQUIZ STUDIO INSPIRED (EVEN CLEANER) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2 pb-10">
+                <!-- Left Column: Value Prop + Search + Trust Strip -->
+                <div class="lg:col-span-6 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold"
+                        style="background:rgba(37,99,235,0.1);color:var(--accent-1);border:1px solid var(--border-accent);">
+                        ✨ AI Studio • Biến tài liệu PDF thành phòng thi trong 10 giây
+                    </div>
+                    <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight"
+                        style="color:var(--text-primary)">
+                        Ôn thi thông minh,<br>
+                        <span style="background:var(--gradient-2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">bứt phá điểm A</span> cùng cả lớp
+                    </h1>
+                    <p class="text-sm md:text-base leading-relaxed" style="color:var(--text-secondary)">
+                        Tải lên file PDF đề cương hoặc slide bài giảng, <b>ONTHIPRO</b> tự động tạo bộ đề trắc nghiệm chuẩn, sinh link chia sẻ cho cả lớp và gom câu sai sang Flashcard.
+                    </p>
 
-                <!-- Search Bar (EduQuiz style) -->
-                <div class="max-w-xl mx-auto mb-6 flex items-center gap-2 p-2 rounded-2xl"
-                    style="background:var(--bg-secondary);border:1px solid var(--border-primary);box-shadow:0 8px 24px var(--glass-shadow);">
-                    <span class="pl-3 text-base">🔍</span>
-                    <input type="text" id="home-deck-search" oninput="filterHomeDecks()"
-                        placeholder="Tìm tên môn học, bộ đề PDF hoặc tác giả..."
-                        class="flex-1 bg-transparent outline-none text-sm py-2" style="color:var(--text-primary)">
-                    <button onclick="openPdfDeckModal()" class="btn-primary px-4 py-2 text-xs font-bold rounded-xl" style="white-space:nowrap;">
-                        📄 Tạo đề PDF
-                    </button>
-                </div>
+                    <!-- Live Search Bar -->
+                    <div class="flex items-center gap-2 p-2 rounded-2xl"
+                        style="background:var(--bg-secondary);border:1px solid var(--border-primary);box-shadow:0 8px 24px var(--glass-shadow);">
+                        <span class="pl-3 text-base">🔍</span>
+                        <input type="text" id="home-deck-search" oninput="filterHomeDecks()"
+                            placeholder="Tìm môn học, bộ đề PDF cộng đồng..."
+                            class="flex-1 bg-transparent outline-none text-sm py-2" style="color:var(--text-primary)">
+                        <button onclick="document.getElementById('home-subjects-grid').scrollIntoView({behavior:'smooth'})"
+                            class="px-4 py-2 rounded-xl text-xs font-bold"
+                            style="background:rgba(37,99,235,0.1);color:var(--accent-1);border:none;cursor:pointer;">
+                            Tìm đề
+                        </button>
+                    </div>
 
-                <!-- 3 Feature Highlights -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-left max-w-3xl mx-auto">
-                    <div onclick="openPdfDeckModal()" class="edu-card cursor-pointer flex items-start gap-3">
-                        <div class="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0"
-                            style="background:rgba(37,99,235,0.1);color:var(--accent-1);">📄</div>
-                        <div>
-                            <div class="text-xs font-bold mb-0.5" style="color:var(--text-primary)">PDF → Phòng thi AI</div>
-                            <div class="text-[11px]" style="color:var(--text-secondary)">Up đề cương PDF, tự tạo đề + link chia sẻ cho lớp.</div>
+                    <!-- 3-Step Workflow Strip -->
+                    <div class="grid grid-cols-3 gap-2.5 pt-1">
+                        <div class="p-3 rounded-xl" style="background:var(--bg-card);border:1px solid var(--border-primary);">
+                            <div class="text-xs font-extrabold" style="color:var(--accent-1)">01. Tải PDF</div>
+                            <div class="text-[11px] mt-0.5" style="color:var(--text-muted)">Đề cương, slide ≤ 5MB</div>
+                        </div>
+                        <div class="p-3 rounded-xl" style="background:var(--bg-card);border:1px solid var(--border-primary);">
+                            <div class="text-xs font-extrabold" style="color:var(--accent-2)">02. AI tạo đề</div>
+                            <div class="text-[11px] mt-0.5" style="color:var(--text-muted)">Tự tách câu & đáp án</div>
+                        </div>
+                        <div class="p-3 rounded-xl" style="background:var(--bg-card);border:1px solid var(--border-primary);">
+                            <div class="text-xs font-extrabold" style="color:var(--accent-3)">03. Gửi lớp</div>
+                            <div class="text-[11px] mt-0.5" style="color:var(--text-muted)">1 link cả lớp cùng thi</div>
                         </div>
                     </div>
-                    <div onclick="showSection('practice')" class="edu-card cursor-pointer flex items-start gap-3">
-                        <div class="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0"
-                            style="background:rgba(124,58,237,0.1);color:var(--accent-2);">⚡</div>
-                        <div>
-                            <div class="text-xs font-bold mb-0.5" style="color:var(--text-primary)">Luyện thi & Chấm ngay</div>
-                            <div class="text-[11px]" style="color:var(--text-secondary)">Thi thử bấm giờ hoặc luyện tập hiện đáp án tức thì.</div>
+                </div>
+
+                <!-- Right Column: Inline Interactive PDF-to-Quiz Studio Card -->
+                <div class="lg:col-span-6">
+                    <div class="glass-card" style="padding:24px;border-radius:22px;">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm text-white font-bold"
+                                    style="background:var(--gradient-1);">📄</span>
+                                <div>
+                                    <div class="text-sm font-extrabold" style="color:var(--text-primary)">Tạo phòng thi từ PDF / Đề cương</div>
+                                    <div class="text-[11px]" style="color:var(--text-muted)">Hỗ trợ .PDF, .TXT, .MD hoặc dán chữ trực tiếp</div>
+                                </div>
+                            </div>
+                            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full"
+                                style="background:rgba(5,150,105,0.12);color:var(--neon-green);">AI STUDIO</span>
                         </div>
-                    </div>
-                    <div onclick="showSection('flashcard')" class="edu-card cursor-pointer flex items-start gap-3">
-                        <div class="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0"
-                            style="background:rgba(5,150,105,0.1);color:var(--accent-3);">🔁</div>
-                        <div>
-                            <div class="text-xs font-bold mb-0.5" style="color:var(--text-primary)">Luyện lại câu sai</div>
-                            <div class="text-[11px]" style="color:var(--text-secondary)">Tự gom câu hay nhầm sang Flashcard Spaced Repetition.</div>
+
+                        <!-- Dropzone -->
+                        <div id="hero-pdf-dropzone" class="pdf-dropzone mb-4"
+                            onclick="document.getElementById('hero-pdf-input').click()"
+                            ondragover="event.preventDefault();this.classList.add('drag-over')"
+                            ondragleave="this.classList.remove('drag-over')"
+                            ondrop="handleHeroPdfDrop(event)">
+                            <input type="file" id="hero-pdf-input" accept=".pdf,.txt,.md" class="hidden" onchange="handleHeroPdfSelect(event)">
+                            <div class="text-3xl mb-2">☁️</div>
+                            <div id="hero-pdf-filename" class="text-sm font-bold mb-1" style="color:var(--text-primary)">
+                                Kéo thả file PDF vào đây hoặc bấm chọn file
+                            </div>
+                            <div class="text-xs" style="color:var(--text-muted)">Tối đa 5MB • Tự động nhận diện câu hỏi & đáp án</div>
+                        </div>
+
+                        <!-- Quick Title + Question Count Pills -->
+                        <div class="space-y-3 mb-4">
+                            <input type="text" id="hero-pdf-title" class="cyber-input text-xs"
+                                placeholder="Tên bộ đề (tùy chọn, VD: Đề cương Mạng máy tính)...">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-semibold" style="color:var(--text-secondary)">Số câu hỏi:</span>
+                                <div class="flex flex-wrap gap-1.5" id="hero-count-pills">
+                                    <button type="button" class="pill-count-btn" onclick="selectHeroCount(10, this)">10 câu</button>
+                                    <button type="button" class="pill-count-btn active" onclick="selectHeroCount(15, this)">15 câu</button>
+                                    <button type="button" class="pill-count-btn" onclick="selectHeroCount(25, this)">25 câu 👑</button>
+                                    <button type="button" class="pill-count-btn" onclick="selectHeroCount(40, this)">40 câu 👑</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2">
+                            <button id="hero-pdf-go-btn" onclick="quickCreateFromHero()"
+                                class="btn-primary flex-1 py-3 text-xs md:text-sm font-bold rounded-xl">
+                                ✨ Tạo phòng thi ngay
+                            </button>
+                            <button onclick="openPdfDeckModal()" class="px-3.5 py-3 rounded-xl text-xs font-semibold"
+                                style="border:1px solid var(--border-primary);background:var(--bg-secondary);color:var(--text-secondary);cursor:pointer;">
+                                📝 Dán chữ
+                            </button>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- LOGGED IN USER BAR (compact, clean) -->
-            <div id="logged-in-area" class="hidden max-w-3xl mx-auto mb-6">
+            <div id="logged-in-area" class="hidden max-w-5xl mx-auto mb-6">
                 <div class="edu-card flex flex-wrap items-center justify-between gap-4 text-left">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-full flex items-center justify-center text-base font-bold text-white"
@@ -1642,14 +1742,14 @@
             </div>
 
             <!-- EDUQUIZ-STYLE SUBJECT BANK CARDS (Visible to everyone immediately!) -->
-            <div class="max-w-3xl mx-auto mb-8 text-left">
+            <div class="max-w-5xl mx-auto mb-8 text-left">
                 <div class="flex items-center justify-between mb-3">
                     <h2 class="text-base md:text-lg font-extrabold" style="color:var(--text-primary)">
                         📚 Ngân hàng đề học phần
                     </h2>
                     <span class="text-xs" style="color:var(--text-muted)">Chọn môn để bắt đầu ôn tập</span>
                 </div>
-                <div id="home-subjects-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                <div id="home-subjects-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
                     <div class="text-xs" style="color:var(--text-muted)">Đang tải danh sách môn học...</div>
                 </div>
             </div>
@@ -1674,7 +1774,7 @@
             </div>
 
             <!-- PDF Decks & Community Library -->
-            <div class="max-w-3xl mx-auto mt-10 p-6 rounded-2xl text-left glass-card"
+            <div class="max-w-5xl mx-auto mt-8 p-6 rounded-2xl text-left glass-card"
                 style="border:1px solid var(--border-primary);">
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                     <div>
@@ -5165,6 +5265,88 @@
             // ============================================================
             var activeSharedDeck = null;
             var lastCreatedDeckId = '';
+            var heroSelectedFile = null;
+            var heroSelectedCount = 15;
+
+            window.selectHeroCount = function (count, btnEl) {
+                heroSelectedCount = count;
+                var pills = document.querySelectorAll('#hero-count-pills .pill-count-btn');
+                pills.forEach(function (b) { b.classList.remove('active'); });
+                if (btnEl) btnEl.classList.add('active');
+            };
+
+            window.handleHeroPdfSelect = function (event) {
+                var f = event.target.files && event.target.files[0];
+                if (!f) return;
+                if (f.size > 5 * 1024 * 1024) { alert('File quá lớn! Vui lòng chọn file dưới 5 MB.'); return; }
+                heroSelectedFile = f;
+                document.getElementById('hero-pdf-filename').textContent = '✅ Đã chọn: ' + f.name + ' (' + (f.size / 1024).toFixed(0) + ' KB)';
+            };
+
+            window.handleHeroPdfDrop = function (event) {
+                event.preventDefault();
+                document.getElementById('hero-pdf-dropzone').classList.remove('drag-over');
+                var f = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+                if (!f) return;
+                if (f.size > 5 * 1024 * 1024) { alert('File quá lớn! Vui lòng chọn file dưới 5 MB.'); return; }
+                heroSelectedFile = f;
+                document.getElementById('hero-pdf-filename').textContent = '✅ Đã chọn: ' + f.name + ' (' + (f.size / 1024).toFixed(0) + ' KB)';
+            };
+
+            window.quickCreateFromHero = async function () {
+                if (!authToken) {
+                    window.openAuthModal();
+                    return;
+                }
+                if (!heroSelectedFile) {
+                    document.getElementById('hero-pdf-input').click();
+                    return;
+                }
+                var btn = document.getElementById('hero-pdf-go-btn');
+                btn.disabled = true;
+                btn.innerHTML = '⏳ AI ĐANG ĐỌC PDF & TẠO PHÒNG THI...';
+                try {
+                    var fileB64 = await readFileAsBase64(heroSelectedFile);
+                    var title = (document.getElementById('hero-pdf-title').value || '').trim();
+                    var res = await fetch('/api/decks/generate', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': 'Bearer ' + authToken
+                        },
+                        body: JSON.stringify({
+                            title: title,
+                            filename: heroSelectedFile.name,
+                            file_b64: fileB64,
+                            raw_text: '',
+                            num_questions: heroSelectedCount,
+                            is_public: true
+                        })
+                    });
+                    var data = await res.json();
+                    if (res.status === 402) {
+                        window.openProModal(data.detail);
+                        return;
+                    }
+                    if (!res.ok) {
+                        alert(data.detail || 'Không thể tạo bộ đề từ file này!');
+                        return;
+                    }
+                    updatePlanUI(data);
+                    lastCreatedDeckId = data.deck_id;
+                    heroSelectedFile = null;
+                    document.getElementById('hero-pdf-input').value = '';
+                    document.getElementById('hero-pdf-title').value = '';
+                    document.getElementById('hero-pdf-filename').textContent = 'Kéo thả file PDF vào đây hoặc bấm chọn file';
+                    await loadDeckLibraries();
+                    await window.openSharedDeckById(data.deck_id);
+                } catch (e) {
+                    alert('Lỗi kết nối khi tạo bộ đề: ' + e.message);
+                } finally {
+                    btn.disabled = false;
+                    btn.innerHTML = '✨ Tạo phòng thi ngay';
+                }
+            };
 
             function updatePdfQuotaBanner() {
                 var el = document.getElementById('pdf-quota-banner');
@@ -5339,14 +5521,13 @@
                     var delBtn = allowDelete
                         ? '<button onclick="event.stopPropagation();deleteMyDeck(\'' + d.deck_id + '\')" class="text-[11px] px-2 py-0.5 rounded" style="color:var(--neon-red);border:1px solid rgba(255,51,51,0.4);background:transparent;cursor:pointer;">Xóa</button>'
                         : '';
-                    return '<div onclick="openSharedDeckById(\'' + d.deck_id + '\')" class="p-3 rounded-xl cursor-pointer transition-all hover:scale-[1.01]" ' +
-                        'style="background:rgba(255,255,255,0.03);border:1px solid var(--border-secondary);">' +
-                        '<div class="flex items-start justify-between gap-2 mb-1">' +
+                    return '<div onclick="openSharedDeckById(\'' + d.deck_id + '\')" class="edu-card cursor-pointer flex flex-col justify-between gap-2">' +
+                        '<div class="flex items-start justify-between gap-2">' +
                         '<div class="font-bold text-xs md:text-sm" style="color:var(--text-primary)">📄 ' + safeTitle + '</div>' +
                         delBtn +
                         '</div>' +
-                        '<div class="text-[11px] mono-font flex items-center justify-between" style="color:var(--text-muted)">' +
-                        '<span>' + (d.question_count || 0) + ' câu • ' + (d.plays || 0) + ' lượt thi</span>' +
+                        '<div class="text-[11px] mono-font flex items-center justify-between pt-2" style="border-top:1px solid var(--border-secondary);color:var(--text-muted)">' +
+                        '<span>📝 ' + (d.question_count || 0) + ' câu • 🔥 ' + (d.plays || 0) + ' lượt</span>' +
                         '<span>by ' + safeOwner + '</span>' +
                         '</div>' +
                         '</div>';
