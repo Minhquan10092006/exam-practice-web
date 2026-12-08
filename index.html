@@ -17,98 +17,103 @@
            SECTION 1: CSS CUSTOM PROPERTIES & THEME ENGINE
            ================================================================ */
         :root {
-            /* === CYBERPUNK NEON THEME (Default) === */
-            --bg-primary: #020205;
-            --bg-secondary: #0a0a1a;
-            --bg-card: rgba(255, 255, 255, 0.03);
-            --bg-card-hover: rgba(0, 242, 255, 0.06);
-            --bg-nav: rgba(0, 0, 0, 0.85);
-            --border-primary: rgba(0, 242, 255, 0.15);
+            /* === MODERN SAAS DARK THEME (Default) === */
+            --bg-primary: #09090b;
+            --bg-secondary: #111115;
+            --bg-card: rgba(24, 24, 27, 0.8);
+            --bg-card-hover: rgba(99, 102, 241, 0.08);
+            --bg-nav: rgba(9, 9, 11, 0.82);
+            --border-primary: rgba(255, 255, 255, 0.09);
             --border-secondary: rgba(255, 255, 255, 0.06);
-            --border-accent: rgba(0, 242, 255, 0.3);
-            --text-primary: #ffffff;
-            --text-secondary: #9ca3af;
-            --text-muted: #6b7280;
-            --neon-blue: #00f2ff;
-            --neon-pink: #ff00ff;
-            --neon-green: #00ff88;
-            --neon-red: #ff3333;
-            --neon-yellow: #ffaa00;
-            --neon-orange: #ff8800;
-            --accent-1: #00f2ff;
-            --accent-2: #ff00ff;
-            --accent-3: #00ff88;
-            --glass-bg: rgba(255, 255, 255, 0.03);
-            --glass-border: rgba(0, 242, 255, 0.15);
-            --glass-shadow: rgba(0, 242, 255, 0.05);
-            --scrollbar-color: #00f2ff;
-            --matrix-color: #0ff;
-            --scanline-opacity: 0.025;
-            --gradient-1: linear-gradient(135deg, #00f2ff, #ff00ff);
-            --gradient-2: linear-gradient(90deg, #00f2ff, #ff00ff);
-            --gradient-border: linear-gradient(135deg, rgba(0, 242, 255, 0.4), rgba(255, 0, 255, 0.4));
-            --particle-color: rgba(0, 242, 255, 0.3);
+            --border-accent: rgba(99, 102, 241, 0.45);
+            --text-primary: #fafafa;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --neon-blue: #38bdf8;
+            --neon-pink: #a855f7;
+            --neon-green: #10b981;
+            --neon-red: #ef4444;
+            --neon-yellow: #f59e0b;
+            --neon-orange: #f97316;
+            --accent-1: #6366f1;
+            --accent-2: #a855f7;
+            --accent-3: #10b981;
+            --glass-bg: rgba(24, 24, 27, 0.72);
+            --glass-border: rgba(255, 255, 255, 0.09);
+            --glass-shadow: rgba(0, 0, 0, 0.45);
+            --scrollbar-color: rgba(255, 255, 255, 0.2);
+            --matrix-color: #6366f1;
+            --scanline-opacity: 0;
+            --gradient-1: linear-gradient(135deg, #6366f1, #8b5cf6);
+            --gradient-2: linear-gradient(90deg, #6366f1, #38bdf8);
+            --gradient-border: linear-gradient(135deg, rgba(99, 102, 241, 0.45), rgba(168, 85, 247, 0.35));
+            --particle-color: rgba(99, 102, 241, 0.2);
         }
 
-        /* === SLEEK MIDNIGHT THEME === */
+        /* === CLEAN LIGHT THEME === */
+        [data-theme="light"] {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --bg-card-hover: rgba(79, 70, 229, 0.05);
+            --bg-nav: rgba(255, 255, 255, 0.88);
+            --border-primary: rgba(15, 23, 42, 0.1);
+            --border-secondary: rgba(15, 23, 42, 0.06);
+            --border-accent: rgba(79, 70, 229, 0.4);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --accent-1: #4f46e5;
+            --accent-2: #7c3aed;
+            --accent-3: #059669;
+            --glass-bg: #ffffff;
+            --glass-border: rgba(15, 23, 42, 0.09);
+            --glass-shadow: rgba(15, 23, 42, 0.06);
+            --scrollbar-color: rgba(15, 23, 42, 0.2);
+            --matrix-color: #4f46e5;
+            --scanline-opacity: 0;
+            --gradient-1: linear-gradient(135deg, #4f46e5, #7c3aed);
+            --gradient-2: linear-gradient(90deg, #4f46e5, #0ea5e9);
+            --gradient-border: linear-gradient(135deg, rgba(79, 70, 229, 0.35), rgba(124, 58, 237, 0.35));
+            --particle-color: rgba(79, 70, 229, 0.15);
+            --neon-blue: #0284c7;
+            --neon-pink: #7c3aed;
+            --neon-green: #059669;
+            --neon-red: #dc2626;
+            --neon-yellow: #d97706;
+        }
+
+        /* === MIDNIGHT OCEAN THEME === */
         [data-theme="midnight"] {
-            --bg-primary: #0b0d17;
-            --bg-secondary: #111427;
-            --bg-card: rgba(17, 20, 39, 0.8);
-            --bg-card-hover: rgba(56, 97, 251, 0.08);
-            --bg-nav: rgba(11, 13, 23, 0.92);
-            --border-primary: rgba(56, 97, 251, 0.2);
-            --border-secondary: rgba(255, 255, 255, 0.05);
-            --border-accent: rgba(56, 97, 251, 0.4);
-            --accent-1: #3861fb;
-            --accent-2: #7c5cfc;
-            --accent-3: #00d4aa;
-            --glass-bg: rgba(17, 20, 39, 0.7);
-            --glass-border: rgba(56, 97, 251, 0.2);
-            --glass-shadow: rgba(56, 97, 251, 0.08);
-            --scrollbar-color: #3861fb;
-            --matrix-color: #3861fb;
-            --scanline-opacity: 0.01;
-            --gradient-1: linear-gradient(135deg, #3861fb, #7c5cfc);
-            --gradient-2: linear-gradient(90deg, #3861fb, #7c5cfc);
-            --gradient-border: linear-gradient(135deg, rgba(56, 97, 251, 0.4), rgba(124, 92, 252, 0.4));
-            --particle-color: rgba(56, 97, 251, 0.25);
-            --neon-blue: #3861fb;
-            --neon-pink: #7c5cfc;
-            --neon-green: #00d4aa;
-        }
-
-        /* === HACKER CONSOLE THEME === */
-        [data-theme="hacker"] {
-            --bg-primary: #0a0a0a;
-            --bg-secondary: #111111;
-            --bg-card: rgba(0, 255, 0, 0.02);
-            --bg-card-hover: rgba(0, 255, 0, 0.06);
-            --bg-nav: rgba(10, 10, 10, 0.95);
-            --border-primary: rgba(0, 255, 0, 0.15);
-            --border-secondary: rgba(0, 255, 0, 0.06);
-            --border-accent: rgba(0, 255, 0, 0.3);
-            --text-primary: #00ff00;
-            --text-secondary: #00cc00;
-            --text-muted: #008800;
-            --accent-1: #00ff00;
-            --accent-2: #00cc00;
-            --accent-3: #33ff33;
-            --glass-bg: rgba(0, 20, 0, 0.6);
-            --glass-border: rgba(0, 255, 0, 0.15);
-            --glass-shadow: rgba(0, 255, 0, 0.08);
-            --scrollbar-color: #00ff00;
-            --matrix-color: #0f0;
-            --scanline-opacity: 0.04;
-            --gradient-1: linear-gradient(135deg, #00ff00, #00cc00);
-            --gradient-2: linear-gradient(90deg, #00ff00, #33ff33);
-            --gradient-border: linear-gradient(135deg, rgba(0, 255, 0, 0.3), rgba(0, 204, 0, 0.3));
-            --particle-color: rgba(0, 255, 0, 0.2);
-            --neon-blue: #00ff00;
-            --neon-pink: #00cc00;
-            --neon-green: #33ff33;
-            --neon-red: #ff3333;
-            --neon-yellow: #ffff00;
+            --bg-primary: #0b1120;
+            --bg-secondary: #0f172a;
+            --bg-card: rgba(15, 23, 42, 0.85);
+            --bg-card-hover: rgba(56, 189, 248, 0.08);
+            --bg-nav: rgba(11, 17, 32, 0.88);
+            --border-primary: rgba(148, 163, 184, 0.14);
+            --border-secondary: rgba(148, 163, 184, 0.08);
+            --border-accent: rgba(56, 189, 248, 0.45);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-1: #38bdf8;
+            --accent-2: #818cf8;
+            --accent-3: #34d399;
+            --glass-bg: rgba(15, 23, 42, 0.78);
+            --glass-border: rgba(148, 163, 184, 0.14);
+            --glass-shadow: rgba(0, 0, 0, 0.4);
+            --scrollbar-color: rgba(148, 163, 184, 0.25);
+            --matrix-color: #38bdf8;
+            --scanline-opacity: 0;
+            --gradient-1: linear-gradient(135deg, #0ea5e9, #6366f1);
+            --gradient-2: linear-gradient(90deg, #38bdf8, #818cf8);
+            --gradient-border: linear-gradient(135deg, rgba(56, 189, 248, 0.4), rgba(129, 140, 248, 0.4));
+            --particle-color: rgba(56, 189, 248, 0.2);
+            --neon-blue: #38bdf8;
+            --neon-pink: #818cf8;
+            --neon-green: #34d399;
+            --neon-red: #f87171;
+            --neon-yellow: #fbbf24;
         }
 
         /* ================================================================
@@ -158,56 +163,52 @@
         }
 
         /* ================================================================
-           SECTION 4: CANVAS & BACKGROUND EFFECTS
+           SECTION 4: MODERN SAAS AMBIENT BACKGROUND (NO MATRIX / SCANLINES)
            ================================================================ */
-        #matrix-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            z-index: -2;
-            opacity: 0.06;
-            pointer-events: none;
+        #matrix-canvas,
+        #particles-canvas,
+        #live-log {
+            display: none !important;
         }
 
-        #particles-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        /* Scanline overlay */
-        body::after {
+        body::before {
             content: '';
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: repeating-linear-gradient(0deg, transparent, transparent 2px,
-                    rgba(0, 0, 0, var(--scanline-opacity)) 2px,
-                    rgba(0, 0, 0, var(--scanline-opacity)) 4px);
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 50% -15%, rgba(99, 102, 241, 0.16), transparent 65%),
+                radial-gradient(ellipse 50% 40% at 85% 10%, rgba(168, 85, 247, 0.1), transparent 60%);
             pointer-events: none;
-            z-index: 9998;
+            z-index: -1;
+        }
+
+        [data-theme="light"] body::before {
+            background:
+                radial-gradient(ellipse 80% 50% at 50% -15%, rgba(79, 70, 229, 0.08), transparent 65%),
+                radial-gradient(ellipse 50% 40% at 85% 10%, rgba(124, 58, 237, 0.06), transparent 60%);
+        }
+
+        .cyber-font {
+            font-family: 'Be Vietnam Pro', sans-serif !important;
+            letter-spacing: -0.02em;
         }
 
         /* ================================================================
-           SECTION 5: GLASSMORPHISM & CARDS
+           SECTION 5: MODERN SAAS CARDS
            ================================================================ */
         .glass-card {
             background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            padding: 32px;
-            box-shadow: 0 0 40px var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 12px 36px var(--glass-shadow);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .glass-card:hover {
-            box-shadow: 0 0 60px var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            border-color: var(--border-accent);
         }
 
         .gradient-border {
@@ -229,33 +230,30 @@
         }
 
         /* ================================================================
-           SECTION 6: NEON EFFECTS
+           SECTION 6: SUBTLE ACCENT EFFECTS
            ================================================================ */
         .glow-text-blue {
-            text-shadow: 0 0 8px var(--accent-1), 0 0 20px rgba(0, 242, 255, 0.2);
+            text-shadow: none;
         }
 
         .glow-text-pink {
-            text-shadow: 0 0 8px var(--accent-2);
+            text-shadow: none;
         }
 
         .glow-text-green {
-            text-shadow: 0 0 8px var(--neon-green);
+            text-shadow: none;
         }
 
         .glow-text-red {
-            text-shadow: 0 0 8px var(--neon-red);
+            text-shadow: none;
         }
 
         .border-neon {
-            border: 1px solid var(--accent-1);
-            box-shadow: 0 0 10px rgba(0, 242, 255, 0.15);
+            border: 1px solid var(--border-accent);
         }
 
         .neon-glow {
-            box-shadow: 0 0 15px var(--glass-shadow),
-                0 0 30px rgba(0, 242, 255, 0.05),
-                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 24px var(--glass-shadow);
         }
 
         /* ================================================================
@@ -287,9 +285,9 @@
 
         .btn-cyber:hover {
             background: var(--accent-1);
-            color: #000;
-            box-shadow: 0 0 25px var(--accent-1), 0 0 50px rgba(0, 242, 255, 0.15);
-            transform: translateY(-2px);
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.25);
+            transform: translateY(-1px);
         }
 
         .btn-cyber:active {
@@ -297,56 +295,57 @@
         }
 
         .btn-primary {
-            background: var(--accent-1);
-            color: #000;
+            background: var(--gradient-1);
+            color: #fff;
             border: none;
-            font-weight: 700;
+            font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s ease;
-            border-radius: 10px;
+            transition: all 0.2s ease;
+            border-radius: 12px;
             padding: 12px 24px;
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.28);
         }
 
         .btn-primary:hover {
-            box-shadow: 0 0 25px var(--accent-1);
+            filter: brightness(1.08);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.38);
             transform: translateY(-1px);
         }
 
         .btn-danger {
-            border: 1px solid var(--neon-red);
+            border: 1px solid rgba(239, 68, 68, 0.45);
             color: var(--neon-red);
-            background: rgba(255, 51, 51, 0.05);
+            background: rgba(239, 68, 68, 0.06);
             cursor: pointer;
-            transition: all 0.3s ease;
-            border-radius: 8px;
+            transition: all 0.2s ease;
+            border-radius: 10px;
             padding: 8px 16px;
         }
 
         .btn-danger:hover {
             background: var(--neon-red);
-            color: #000;
-            box-shadow: 0 0 20px var(--neon-red);
+            color: #fff;
         }
 
         /* ================================================================
            SECTION 8: INPUTS
            ================================================================ */
         .cyber-input {
-            background: rgba(0, 0, 0, 0.5);
+            background: var(--bg-secondary);
             border: 1px solid var(--border-primary);
-            border-radius: 10px;
-            padding: 12px 16px;
+            border-radius: 11px;
+            padding: 11px 14px;
             color: var(--text-primary);
-            font-family: 'Chakra Petch', sans-serif;
+            font-family: 'Be Vietnam Pro', sans-serif;
             font-size: .9rem;
             outline: none;
-            transition: border-color .3s ease, box-shadow .3s ease;
+            transition: border-color .2s ease, box-shadow .2s ease;
             width: 100%;
         }
 
         .cyber-input:focus {
             border-color: var(--accent-1);
-            box-shadow: 0 0 15px var(--glass-shadow);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
         }
 
         .cyber-input:-webkit-autofill,
@@ -1467,31 +1466,31 @@
          ================================================================ -->
     <nav id="main-nav"
         style="border-bottom:1px solid rgba(255,255,255,0.05);background:var(--bg-nav);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);position:sticky;top:0;z-index:50;">
-        <div class="max-w-7xl mx-auto px-4 md:px-6 py-3 flex justify-between items-center">
-            <div class="cyber-font text-xl md:text-2xl font-bold glow-text-blue tracking-tighter cursor-pointer flex items-center gap-2"
+        <div class="max-w-6xl mx-auto px-4 md:px-6 py-3.5 flex justify-between items-center">
+            <div class="text-lg md:text-xl font-extrabold tracking-tight cursor-pointer flex items-center gap-2"
                 onclick="showSection('home')">
-                ONTHI<span style="color:var(--accent-2)">PRO</span>
-                <span class="text-[10px] font-normal px-2 py-0.5 rounded"
-                    style="background:var(--bg-card);color:var(--accent-3);border:1px solid var(--border-primary);">v4.0</span>
+                <span class="w-8 h-8 rounded-lg flex items-center justify-center text-sm text-white font-black"
+                    style="background:var(--gradient-1);">O</span>
+                <span>ONTHI<span style="color:var(--accent-1)">PRO</span></span>
             </div>
-            <div class="flex items-center gap-2 md:gap-3 flex-wrap nav-links">
-                <button id="nav-home" onclick="showSection('home')" class="nav-btn nav-active">Home</button>
-                <button id="nav-flashcard" onclick="showSection('flashcard')" class="nav-btn">Flash</button>
-                <button id="nav-practice" onclick="showSection('practice')" class="nav-btn">Practice</button>
-                <button id="nav-dashboard" onclick="showSection('dashboard')" class="nav-btn">Dashboard</button>
-                <button id="nav-admin" onclick="showSection('admin')" class="nav-btn">Admin</button>
-                <button id="nav-manual" onclick="showSection('manual')" class="nav-btn">Manual</button>
-                <button id="nav-pdf-btn" onclick="openPdfDeckModal()" class="px-3 py-1.5 rounded-lg text-xs cyber-font font-bold transition-all"
-                    style="background:rgba(0,242,255,0.14);color:var(--accent-1);border:1px solid var(--border-accent);cursor:pointer;">
+            <div class="flex items-center gap-1.5 md:gap-2.5 flex-wrap nav-links">
+                <button id="nav-home" onclick="showSection('home')" class="nav-btn nav-active">Trang chủ</button>
+                <button id="nav-flashcard" onclick="showSection('flashcard')" class="nav-btn">Flashcard</button>
+                <button id="nav-practice" onclick="showSection('practice')" class="nav-btn">Luyện tập</button>
+                <button id="nav-dashboard" onclick="showSection('dashboard')" class="nav-btn">Thống kê</button>
+                <button id="nav-manual" onclick="showSection('manual')" class="nav-btn">Hướng dẫn</button>
+                <button id="nav-admin" onclick="showSection('admin')" class="hidden">Admin</button>
+                <button id="nav-pdf-btn" onclick="openPdfDeckModal()" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"
+                    style="background:rgba(99,102,241,0.14);color:var(--accent-1);border:1px solid var(--border-accent);cursor:pointer;">
                     📄 PDF → Quiz
                 </button>
-                <button id="nav-pro-btn" onclick="openProModal()" class="px-3 py-1.5 rounded-lg text-xs cyber-font font-bold transition-all"
-                    style="background:linear-gradient(135deg,#ffaa00,#ff00ff);color:#000;box-shadow:0 0 12px rgba(255,170,0,0.4);">
+                <button id="nav-pro-btn" onclick="openProModal()" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all"
+                    style="background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;cursor:pointer;border:none;box-shadow:0 4px 12px rgba(245,158,11,0.28);">
                     👑 PRO
                 </button>
                 <button id="theme-btn" class="theme-toggle" onclick="cycleTheme()">
-                    <span id="theme-icon">🌌</span>
-                    <span id="theme-label" class="hidden md:inline">Cyberpunk</span>
+                    <span id="theme-icon">🌙</span>
+                    <span id="theme-label" class="hidden md:inline">Dark</span>
                 </button>
             </div>
         </div>
@@ -1525,98 +1524,83 @@
              HOME SECTION
              ============================================================ -->
         <section id="section-home" class="app-section section-visible text-center">
-            <h1 class="text-4xl md:text-6xl font-black cyber-font mb-6 glow-text-blue italic glitch"
-                data-text="READY TO CONNECT?">
-                READY TO CONNECT?
-            </h1>
-            <p class="text-sm mb-2" style="color:var(--text-secondary)">⚠️ Hệ thống tích hợp AI chống gian lận — mọi
-                hành vi đáng ngờ sẽ bị ghi lại và phân tích.</p>
-            <p class="text-xs mb-8" style="color:var(--text-muted)">Bao gồm: copy, chuột phải, chuyển tab, mở DevTools,
-                rời cửa sổ, trả lời quá nhanh.</p>
-
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-                <div class="stat-chip chip-pulse">
-                    <div class="text-3xl mb-1 font-black cyber-font" style="color:var(--accent-1)">30</div>
-                    <div class="text-xs uppercase font-bold" style="color:var(--text-muted)">Câu hỏi</div>
-                </div>
-                <div class="stat-chip chip-pulse" style="animation-delay:.4s">
-                    <div class="text-3xl mb-1 font-black cyber-font" style="color:var(--accent-2)">45p</div>
-                    <div class="text-xs uppercase font-bold" style="color:var(--text-muted)">Giới hạn</div>
-                </div>
-                <div class="stat-chip chip-pulse" style="animation-delay:.8s">
-                    <div class="text-3xl mb-1 font-black cyber-font" style="color:var(--neon-green)">AI</div>
-                    <div class="text-xs uppercase font-bold" style="color:var(--text-muted)">Giám sát</div>
-                </div>
-                <div class="stat-chip chip-pulse" style="animation-delay:1.2s">
-                    <div class="text-3xl mb-1 font-black cyber-font" style="color:var(--neon-yellow)">100%</div>
-                    <div class="text-xs uppercase font-bold" style="color:var(--text-muted)">Bảo mật</div>
-                </div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium mb-5"
+                style="background:rgba(99,102,241,0.12);color:var(--accent-1);border:1px solid var(--border-accent);">
+                ✨ Nền tảng ôn thi & tạo đề trắc nghiệm từ PDF
             </div>
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4 leading-tight"
+                style="color:var(--text-primary)">
+                Ôn thi thông minh,
+                <span style="background:var(--gradient-2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">bứt phá điểm A</span>
+            </h1>
+            <p class="text-sm md:text-base max-w-2xl mx-auto mb-9" style="color:var(--text-secondary)">
+                Tải lên đề cương PDF thành phòng thi thử trong 10 giây, gửi link cho cả lớp cùng làm và tự động gom câu sai để ôn lặp lại.
+            </p>
 
             <!-- AUTH CARD: Login / Signup -->
-            <div id="auth-card" class="max-w-md mx-auto mb-10 glass-card">
+            <div id="auth-card" class="max-w-md mx-auto mb-10 glass-card text-left">
                 <!-- Auth Tabs -->
                 <div class="flex mb-6" style="border-bottom:1px solid var(--border-primary)">
                     <button id="tab-login" onclick="switchAuthTab('login')"
-                        class="flex-1 py-3 text-sm font-bold cyber-font uppercase tracking-wider transition-all"
+                        class="flex-1 py-2.5 text-sm font-semibold transition-all"
                         style="color:var(--accent-1);border-bottom:2px solid var(--accent-1)">
-                        🔑 Đăng nhập
+                        Đăng nhập
                     </button>
                     <button id="tab-signup" onclick="switchAuthTab('signup')"
-                        class="flex-1 py-3 text-sm font-bold cyber-font uppercase tracking-wider transition-all"
+                        class="flex-1 py-2.5 text-sm font-semibold transition-all"
                         style="color:var(--text-muted);border-bottom:2px solid transparent">
-                        📝 Đăng ký
+                        Tạo tài khoản
                     </button>
                 </div>
 
                 <!-- Login Form -->
                 <div id="form-login" class="space-y-4">
                     <div>
-                        <label class="block text-[10px] cyber-font mb-2 uppercase tracking-widest"
-                            style="color:var(--accent-1)">🔑 Access Key: Student ID (MSV)</label>
-                        <input type="text" id="login-msv" placeholder="Mã sinh viên..." class="cyber-input"
+                        <label class="block text-xs font-medium mb-1.5"
+                            style="color:var(--text-secondary)">Mã sinh viên / Tên đăng nhập</label>
+                        <input type="text" id="login-msv" placeholder="Nhập mã sinh viên..." class="cyber-input"
                             oninput="this.value=this.value.replace(/[^0-9a-zA-Z_]/g,'').slice(0,20)">
                     </div>
                     <div>
-                        <label class="block text-[10px] cyber-font mb-2 uppercase tracking-widest"
-                            style="color:var(--accent-1)">🔒 Password</label>
-                        <input type="password" id="login-password" placeholder="Mật khẩu..." class="cyber-input">
+                        <label class="block text-xs font-medium mb-1.5"
+                            style="color:var(--text-secondary)">Mật khẩu</label>
+                        <input type="password" id="login-password" placeholder="Nhập mật khẩu..." class="cyber-input">
                     </div>
-                    <div id="login-error" class="text-xs font-bold hidden" style="color:var(--neon-red)"></div>
+                    <div id="login-error" class="text-xs font-semibold hidden" style="color:var(--neon-red)"></div>
                     <button id="login-btn" onclick="doLogin()"
-                        class="w-full py-4 btn-primary cyber-font text-lg font-bold rounded-lg">
-                        ĐĂNG NHẬP
+                        class="w-full py-3.5 btn-primary text-sm font-bold rounded-xl">
+                        Đăng nhập
                     </button>
                 </div>
 
                 <!-- Signup Form (hidden by default) -->
                 <div id="form-signup" class="space-y-4 hidden">
                     <div>
-                        <label class="block text-[10px] cyber-font mb-2 uppercase tracking-widest"
-                            style="color:var(--accent-1)">⚡ Họ và tên</label>
-                        <input type="text" id="signup-name" placeholder="Họ và tên..." class="cyber-input">
+                        <label class="block text-xs font-medium mb-1.5"
+                            style="color:var(--text-secondary)">Họ và tên</label>
+                        <input type="text" id="signup-name" placeholder="Nguyễn Văn A..." class="cyber-input">
                     </div>
                     <div>
-                        <label class="block text-[10px] cyber-font mb-2 uppercase tracking-widest"
-                            style="color:var(--accent-1)">🔑 Student ID (MSV)</label>
-                        <input type="text" id="signup-msv" placeholder="Mã sinh viên..." class="cyber-input"
+                        <label class="block text-xs font-medium mb-1.5"
+                            style="color:var(--text-secondary)">Mã sinh viên / Tên đăng nhập</label>
+                        <input type="text" id="signup-msv" placeholder="VD: 24021234..." class="cyber-input"
                             oninput="this.value=this.value.replace(/[^0-9a-zA-Z_]/g,'').slice(0,20)">
                     </div>
                     <div>
-                        <label class="block text-[10px] cyber-font mb-2 uppercase tracking-widest"
-                            style="color:var(--accent-1)">🔒 Password (tối thiểu 6 ký tự)</label>
-                        <input type="password" id="signup-password" placeholder="Mật khẩu..." class="cyber-input">
+                        <label class="block text-xs font-medium mb-1.5"
+                            style="color:var(--text-secondary)">Mật khẩu (tối thiểu 6 ký tự)</label>
+                        <input type="password" id="signup-password" placeholder="Nhập mật khẩu..." class="cyber-input">
                     </div>
                     <div>
-                        <label class="block text-[10px] cyber-font mb-2 uppercase tracking-widest"
-                            style="color:var(--accent-1)">🔒 Xác nhận Password</label>
+                        <label class="block text-xs font-medium mb-1.5"
+                            style="color:var(--text-secondary)">Xác nhận mật khẩu</label>
                         <input type="password" id="signup-confirm" placeholder="Nhập lại mật khẩu..."
                             class="cyber-input">
                     </div>
-                    <div id="signup-error" class="text-xs font-bold hidden" style="color:var(--neon-red)"></div>
+                    <div id="signup-error" class="text-xs font-semibold hidden" style="color:var(--neon-red)"></div>
                     <button id="signup-btn" onclick="doSignup()"
-                        class="w-full py-4 btn-primary cyber-font text-lg font-bold rounded-lg">
-                        ĐĂNG KÝ
+                        class="w-full py-3.5 btn-primary text-sm font-bold rounded-xl">
+                        Đăng ký miễn phí
                     </button>
                 </div>
             </div>
@@ -2213,6 +2197,16 @@
 
     </main>
 
+    <!-- Minimal Clean Footer (Admin access tucked neatly here) -->
+    <footer class="max-w-5xl mx-auto px-4 py-8 mt-8 flex flex-wrap items-center justify-between gap-3 text-xs"
+        style="border-top:1px solid var(--border-secondary);color:var(--text-muted);">
+        <span>© 2026 <b>ONTHIPRO</b> — Nền tảng ôn thi trắc nghiệm thông minh.</span>
+        <div class="flex items-center gap-4">
+            <button onclick="openProModal()" style="background:none;border:none;color:var(--text-secondary);cursor:pointer;">Gói PRO</button>
+            <button onclick="showSection('admin')" style="background:none;border:none;color:var(--text-muted);cursor:pointer;">Quản trị</button>
+        </div>
+    </footer>
+
     <!-- ================================================================
          ADMIN MODAL (Question Add/Edit)
          ================================================================ -->
@@ -2536,9 +2530,9 @@
             // 2. THEME ENGINE
             // ============================================================
             const themes = [
-                { id: 'cyberpunk', label: 'Cyberpunk', icon: '🌌', attr: null },
-                { id: 'midnight', label: 'Midnight', icon: '🌙', attr: 'midnight' },
-                { id: 'hacker', label: 'Hacker', icon: '💀', attr: 'hacker' }
+                { id: 'dark', label: 'Dark', icon: '🌙', attr: null },
+                { id: 'light', label: 'Light', icon: '☀️', attr: 'light' },
+                { id: 'midnight', label: 'Ocean', icon: '🌊', attr: 'midnight' }
             ];
             let currentThemeIdx = parseInt(localStorage.getItem('uet_theme_idx') || '0');
 
