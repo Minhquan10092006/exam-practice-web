@@ -946,14 +946,18 @@
         }
 
         .flashcard-front {
-            background: linear-gradient(135deg, var(--bg-secondary) 0%, rgba(13, 21, 37, 1) 100%);
+            background: var(--bg-card);
             border: 1px solid var(--border-primary);
+            box-shadow: 0 12px 32px var(--glass-shadow);
+            color: var(--text-primary);
         }
 
         .flashcard-back {
-            background: linear-gradient(135deg, #0a1a10 0%, #0d2515 100%);
-            border: 1px solid rgba(0, 255, 136, .25);
+            background: var(--bg-card);
+            border: 2px solid var(--neon-green);
+            box-shadow: 0 12px 32px rgba(5, 150, 105, 0.12);
             transform: rotateY(180deg);
+            color: var(--text-primary);
         }
 
         .fc-progress-dots {
@@ -961,7 +965,7 @@
             gap: 6px;
             flex-wrap: wrap;
             justify-content: center;
-            max-width: 400px;
+            max-width: 440px;
             margin: 0 auto;
         }
 
@@ -969,19 +973,20 @@
             width: 10px;
             height: 10px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, .08);
+            background: var(--border-primary);
             transition: all .2s;
             cursor: pointer;
         }
 
         .fc-dot.active {
             background: var(--accent-1);
-            box-shadow: 0 0 8px var(--accent-1);
-            transform: scale(1.3);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22);
+            transform: scale(1.25);
         }
 
         .fc-dot.seen {
-            background: rgba(0, 242, 255, .3);
+            background: var(--neon-green);
+            opacity: 0.7;
         }
 
         .fc-nav-btn {
@@ -1078,33 +1083,33 @@
         }
 
         .dash-card h3 {
-            font-family: 'Chakra Petch', sans-serif;
-            font-size: .75rem;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: .78rem;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--accent-1);
-            margin-bottom: 16px;
-            opacity: 0.6;
+            letter-spacing: 0.04em;
+            color: var(--text-secondary);
+            margin-bottom: 14px;
         }
 
         .dash-big-num {
-            font-family: 'Chakra Petch', sans-serif;
-            font-size: 3rem;
-            font-weight: 900;
-            line-height: 1;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.1;
         }
 
         .dash-bar {
             height: 8px;
-            border-radius: 4px;
-            background: rgba(255, 255, 255, .05);
+            border-radius: 99px;
+            background: var(--border-secondary);
             overflow: hidden;
         }
 
         .dash-bar-fill {
             height: 100%;
-            border-radius: 4px;
-            transition: width 1s cubic-bezier(.4, 0, .2, 1);
+            border-radius: 99px;
+            transition: width 0.8s cubic-bezier(.4, 0, .2, 1);
         }
 
         .dash-history-row {
@@ -1112,7 +1117,7 @@
             align-items: center;
             gap: 12px;
             padding: 10px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, .04);
+            border-bottom: 1px solid var(--border-secondary);
             font-size: .85rem;
         }
 
@@ -1123,14 +1128,14 @@
         .dash-mini-bar {
             flex: 1;
             height: 6px;
-            border-radius: 3px;
-            background: rgba(255, 255, 255, .05);
+            border-radius: 99px;
+            background: var(--border-secondary);
             overflow: hidden;
         }
 
         .dash-mini-fill {
             height: 100%;
-            border-radius: 3px;
+            border-radius: 99px;
         }
 
         /* Integrity Score (SVG radar) */
@@ -1153,11 +1158,12 @@
            SECTION 21: AI REPORT
            ================================================================ */
         #ai-report-box {
-            background: linear-gradient(135deg, var(--bg-secondary), rgba(5, 5, 16, 1));
+            background: var(--bg-card);
             border: 1px solid var(--border-primary);
-            border-radius: 14px;
+            border-radius: 16px;
             padding: 24px;
             margin: 16px 0;
+            box-shadow: 0 4px 16px var(--glass-shadow);
         }
 
         #ai-verdict {
@@ -1925,8 +1931,8 @@
                         <button id="prac-explain-btn" onclick="explainPracticeQuestion()"
                             class="btn-ai-explain hidden">🤖 Explain with AI</button>
                         <button id="prac-next-btn" onclick="practiceNext()"
-                            class="px-8 py-3 font-black cyber-font rounded-lg transition hidden"
-                            style="background:var(--accent-1);color:#000;">NEXT »</button>
+                            class="px-8 py-3 font-bold rounded-xl transition hidden"
+                            style="background:var(--gradient-1);color:#fff;cursor:pointer;border:none;">Câu tiếp theo →</button>
                     </div>
                 </div>
             </div>
@@ -1959,8 +1965,22 @@
              DASHBOARD SECTION
              ============================================================ -->
         <section id="section-dashboard" class="app-section hidden">
-            <h2 class="text-3xl font-bold cyber-font mb-2 uppercase" style="color:var(--neon-green)">Dashboard</h2>
-            <p class="text-sm mb-8" style="color:var(--text-muted)">Theo dõi tiến trình học tập của bạn.</p>
+            <h2 class="text-2xl md:text-3xl font-extrabold mb-2" style="color:var(--text-primary)">📊 Thống kê học tập</h2>
+            <p class="text-sm mb-6" style="color:var(--text-secondary)">Theo dõi tiến độ ôn thi, độ chính xác theo môn và ngân hàng câu sai của bạn.</p>
+
+            <!-- Logged-out gate for Dashboard -->
+            <div id="dash-guest-gate" class="hidden edu-card text-center py-12 mb-8">
+                <div class="text-4xl mb-3">🔒</div>
+                <h3 class="text-lg font-bold mb-2" style="color:var(--text-primary)">Đăng nhập để xem thống kê cá nhân</h3>
+                <p class="text-sm max-w-md mx-auto mb-6" style="color:var(--text-secondary)">
+                    Hệ thống sẽ tự động lưu lịch sử làm bài, biểu đồ độ chính xác từng môn, chuỗi ngày học (Streak) và ngân hàng câu sai của riêng bạn.
+                </p>
+                <button onclick="openAuthModal()" class="btn-primary px-6 py-3 text-sm font-bold rounded-xl">
+                    Đăng nhập / Đăng ký miễn phí
+                </button>
+            </div>
+
+            <div id="dash-main-content">
 
             <!-- Top Stats -->
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
@@ -2033,8 +2053,8 @@
                             Spaced repetition: trả lời đúng 2 lần liên tiếp → mastered.</p>
                     </div>
                     <div class="flex items-center gap-4">
-                        <span class="cyber-font text-2xl font-black px-4 py-2 rounded"
-                            style="color:var(--neon-red);border:1px solid rgba(255,51,51,0.3);background:rgba(0,0,0,0.5)"
+                        <span class="text-2xl font-extrabold px-4 py-2 rounded-xl"
+                            style="color:var(--neon-red);border:1px solid rgba(220,38,38,0.25);background:rgba(220,38,38,0.06);"
                             id="dash-wrong-count">0</span>
                         <button onclick="learnWrongFlashcards()"
                             class="px-6 py-3 text-xs font-bold uppercase rounded-lg cyber-font transition"
@@ -2072,8 +2092,9 @@
             </div>
 
             <div class="text-center">
-                <button onclick="clearDashboard()" class="text-xs transition cyber-font uppercase"
-                    style="color:var(--text-muted);">Xoá dữ liệu</button>
+                <button onclick="clearDashboard()" class="text-xs transition uppercase font-semibold"
+                    style="color:var(--text-muted);background:none;border:none;cursor:pointer;">Xoá dữ liệu cá nhân</button>
+            </div>
             </div>
         </section>
 
@@ -3699,6 +3720,10 @@
             var fcState = { cards: [], cur: 0, seen: new Set(), known: new Set() };
 
             window.loadFlashCards = async function () {
+                if (!authToken) {
+                    window.openAuthModal();
+                    return;
+                }
                 var subj = document.getElementById('fc-subject').value;
                 if (subj === 'wrong_questions') {
                     var userId = state.studentId || 'guest';
@@ -3826,6 +3851,10 @@
             };
 
             window.startPractice = async function () {
+                if (!authToken) {
+                    window.openAuthModal();
+                    return;
+                }
                 var subj = document.getElementById('prac-subject').value;
                 pracState.subject = subj;
                 try {
@@ -4206,6 +4235,16 @@
             };
 
             function refreshDashboard() {
+                var guestGate = document.getElementById('dash-guest-gate');
+                var mainContent = document.getElementById('dash-main-content');
+                if (!authToken) {
+                    if (guestGate) guestGate.classList.remove('hidden');
+                    if (mainContent) mainContent.classList.add('hidden');
+                    return;
+                }
+                if (guestGate) guestGate.classList.add('hidden');
+                if (mainContent) mainContent.classList.remove('hidden');
+
                 var d = getDashData();
                 var practices = d.events.filter(function (e) { return e.type === 'practice'; });
                 var quizCount = practices.length;
@@ -4279,24 +4318,32 @@
                 var practices = d.events.filter(function (e) { return e.type === 'practice'; });
                 var totalCorrect = 0, totalQs = 0;
                 practices.forEach(function (p) { totalCorrect += (p.correct || 0); totalQs += (p.total || 0); });
-                var accuracy = totalQs > 0 ? totalCorrect / totalQs : 0;
 
-                // Integrity score based on accuracy & no violations
+                var svg = document.getElementById('integrity-svg');
+                var numEl = document.getElementById('integrity-score-num');
+                var r = 80;
+                var circ = 2 * Math.PI * r;
+
+                // Khi chưa làm bài nào → hiển thị '—' thay vì điểm ảo 20!
+                if (totalQs === 0) {
+                    svg.innerHTML = '<circle cx="100" cy="100" r="' + r + '" style="fill:none;stroke:var(--border-primary);stroke-width:12"/>';
+                    numEl.textContent = '—';
+                    numEl.style.color = 'var(--text-muted)';
+                    return;
+                }
+
+                var accuracy = totalCorrect / totalQs;
                 var wrongQs = [];
                 try { wrongQs = JSON.parse(localStorage.getItem(getWrongQKey()) || '[]'); } catch (e) { }
                 var wrongRatio = wrongQs.length > 0 ? Math.min(wrongQs.length / 20, 1) : 0;
                 var score = Math.round(Math.max(0, Math.min(100, accuracy * 80 + (1 - wrongRatio) * 20)));
 
-                var svg = document.getElementById('integrity-svg');
                 var scoreColor = score >= 80 ? 'var(--neon-green)' : score >= 50 ? 'var(--neon-yellow)' : 'var(--neon-red)';
-                var r = 80;
-                var circ = 2 * Math.PI * r;
                 var offset = circ * (1 - score / 100);
 
-                svg.innerHTML = '<circle cx="100" cy="100" r="' + r + '" style="fill:none;stroke:rgba(255,255,255,0.05);stroke-width:12"/>' +
-                    '<circle cx="100" cy="100" r="' + r + '" style="fill:none;stroke:' + scoreColor + ';stroke-width:12;stroke-linecap:round;stroke-dasharray:' + circ + ';stroke-dashoffset:' + offset + ';transition:stroke-dashoffset 1.5s cubic-bezier(0.4,0,0.2,1);transform:rotate(-90deg);transform-origin:center"/>';
+                svg.innerHTML = '<circle cx="100" cy="100" r="' + r + '" style="fill:none;stroke:var(--border-primary);stroke-width:12"/>' +
+                    '<circle cx="100" cy="100" r="' + r + '" style="fill:none;stroke:' + scoreColor + ';stroke-width:12;stroke-linecap:round;stroke-dasharray:' + circ + ';stroke-dashoffset:' + offset + ';transition:stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1);transform:rotate(-90deg);transform-origin:center"/>';
 
-                var numEl = document.getElementById('integrity-score-num');
                 numEl.textContent = score;
                 numEl.style.color = scoreColor;
             }
@@ -4339,7 +4386,7 @@
                         var angle = (Math.PI * 2 * i / n) - Math.PI / 2;
                         points.push((cx + r * Math.cos(angle)).toFixed(1) + ',' + (cy + r * Math.sin(angle)).toFixed(1));
                     }
-                    svgContent += '<polygon points="' + points.join(' ') + '" style="fill:none;stroke:rgba(255,255,255,0.06);stroke-width:1"/>';
+                    svgContent += '<polygon points="' + points.join(' ') + '" style="fill:none;stroke:var(--border-primary);stroke-width:1"/>';
                 }
 
                 // Axes
@@ -4347,7 +4394,7 @@
                     var angle = (Math.PI * 2 * i / n) - Math.PI / 2;
                     var ex = cx + maxR * Math.cos(angle);
                     var ey = cy + maxR * Math.sin(angle);
-                    svgContent += '<line x1="' + cx + '" y1="' + cy + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" style="stroke:rgba(255,255,255,0.06);stroke-width:1"/>';
+                    svgContent += '<line x1="' + cx + '" y1="' + cy + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" style="stroke:var(--border-primary);stroke-width:1"/>';
 
                     // Label
                     var lx = cx + (maxR + 15) * Math.cos(angle);
@@ -5383,12 +5430,12 @@
                         return Object.assign({}, q, { ansIdx: ansMap[q.q_id] !== undefined ? ansMap[q.q_id] : 0 });
                     });
                     pracState.cur = 0; pracState.correct = 0; pracState.wrong = 0;
-                    pracState.streak = 0; pracState.answered = false; pracState.lastChoice = -1;
-                    pracState.history = []; pracState.subject = activeSharedDeck.title;
+                    pracState.streak = 0; pracState.maxStreak = 0; pracState.answered = false;
+                    pracState.lastChoice = -1; pracState.results = []; pracState.subject = activeSharedDeck.title;
                     window.showSection('practice');
-                    document.getElementById('prac-setup').classList.add('hidden');
+                    document.getElementById('prac-stats').classList.remove('hidden');
+                    document.getElementById('prac-card').classList.remove('hidden');
                     document.getElementById('prac-summary').classList.add('hidden');
-                    document.getElementById('prac-active').classList.remove('hidden');
                     if (typeof renderPracticeQ === 'function') renderPracticeQ();
                 } catch (e) {
                     alert('Lỗi tải đáp án luyện tập: ' + e.message);
@@ -5407,14 +5454,12 @@
                             q: q.q,
                             options: q.options || [],
                             ansIdx: idx,
-                            answerText: (q.options || [])[idx] || ''
+                            type: 'multiple_choice'
                         };
                     });
-                    fcState.idx = 0; fcState.flipped = false; fcState.known = new Set();
+                    fcState.cur = 0; fcState.seen = new Set(); fcState.known = new Set();
                     window.showSection('flashcard');
-                    document.getElementById('fc-setup').classList.add('hidden');
-                    document.getElementById('fc-active').classList.remove('hidden');
-                    if (typeof renderFlashcard === 'function') renderFlashcard();
+                    if (typeof renderFC === 'function') renderFC();
                 } catch (e) {
                     alert('Lỗi tải flashcard: ' + e.message);
                 }
