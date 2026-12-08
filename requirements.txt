@@ -5,6 +5,7 @@ motor
 pymongo[srv]
 dnspython
 python-dotenv
-pycryptodome
 google-genai
 requests
+pypdf
+python-multipart

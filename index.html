@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UET NET MASTER — [CYBERPUNK v4.0 + AI GUARD]</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <title>ONTHIPRO — Luyện Thi Trắc Nghiệm & Tạo Đề PDF AI</title>
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1470,7 +1470,7 @@
         <div class="max-w-7xl mx-auto px-4 md:px-6 py-3 flex justify-between items-center">
             <div class="cyber-font text-xl md:text-2xl font-bold glow-text-blue tracking-tighter cursor-pointer flex items-center gap-2"
                 onclick="showSection('home')">
-                UET <span style="color:var(--accent-2)">NET</span> MASTER
+                ONTHI<span style="color:var(--accent-2)">PRO</span>
                 <span class="text-[10px] font-normal px-2 py-0.5 rounded"
                     style="background:var(--bg-card);color:var(--accent-3);border:1px solid var(--border-primary);">v4.0</span>
             </div>
@@ -1481,6 +1481,14 @@
                 <button id="nav-dashboard" onclick="showSection('dashboard')" class="nav-btn">Dashboard</button>
                 <button id="nav-admin" onclick="showSection('admin')" class="nav-btn">Admin</button>
                 <button id="nav-manual" onclick="showSection('manual')" class="nav-btn">Manual</button>
+                <button id="nav-pdf-btn" onclick="openPdfDeckModal()" class="px-3 py-1.5 rounded-lg text-xs cyber-font font-bold transition-all"
+                    style="background:rgba(0,242,255,0.14);color:var(--accent-1);border:1px solid var(--border-accent);cursor:pointer;">
+                    📄 PDF → Quiz
+                </button>
+                <button id="nav-pro-btn" onclick="openProModal()" class="px-3 py-1.5 rounded-lg text-xs cyber-font font-bold transition-all"
+                    style="background:linear-gradient(135deg,#ffaa00,#ff00ff);color:#000;box-shadow:0 0 12px rgba(255,170,0,0.4);">
+                    👑 PRO
+                </button>
                 <button id="theme-btn" class="theme-toggle" onclick="cycleTheme()">
                     <span id="theme-icon">🌌</span>
                     <span id="theme-label" class="hidden md:inline">Cyberpunk</span>
@@ -1497,6 +1505,20 @@
     <!-- ================================================================
          MAIN CONTENT
          ================================================================ -->
+    <!-- Free Plan Limit Upsell Banner (auto-shown when subject > 15 questions on Free plan) -->
+    <div id="free-limit-banner" class="hidden max-w-5xl mx-auto px-4 pt-4">
+        <div class="p-3.5 rounded-xl flex flex-wrap items-center justify-between gap-3"
+            style="background:linear-gradient(90deg,rgba(255,170,0,0.14),rgba(255,0,255,0.12));border:1px solid rgba(255,170,0,0.45);">
+            <div class="text-xs md:text-sm" style="color:var(--text-primary)">
+                ⚡ <span id="free-limit-banner-text">Bạn đang học bản Miễn phí (giới hạn 15 câu/môn). Nâng cấp PRO để mở khóa 100% ngân hàng đề!</span>
+            </div>
+            <button onclick="openProModal()" class="px-3.5 py-1.5 rounded-lg text-xs cyber-font font-bold"
+                style="background:linear-gradient(135deg,#ffaa00,#ff00ff);color:#000;cursor:pointer;border:none;white-space:nowrap;">
+                👑 MỞ KHÓA FULL ĐỀ (39K)
+            </button>
+        </div>
+    </div>
+
     <main class="max-w-5xl mx-auto px-4 py-10">
 
         <!-- ============================================================
@@ -1625,6 +1647,54 @@
                     class="px-12 py-5 btn-cyber cyber-font text-xl md:text-2xl font-bold rounded-lg">
                     THIẾT LẬP KẾT NỐI (START)
                 </button>
+            </div>
+
+            <!-- Shared Deck Banner (shown when opening ?deck=dk_xxxx or picking a PDF deck) -->
+            <div id="shared-deck-banner" class="hidden max-w-2xl mx-auto mt-8 p-6 rounded-2xl text-left glass-card"
+                style="border:1px solid var(--accent-1);box-shadow:0 0 25px rgba(0,242,255,0.15);">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="text-[11px] px-2.5 py-0.5 rounded cyber-font font-bold"
+                        style="background:rgba(0,242,255,0.15);color:var(--accent-1);">🔗 PHÒNG THI CHIA SẺ TỪ PDF</span>
+                    <button onclick="closeSharedDeckBanner()" class="text-xs" style="color:var(--text-muted);background:none;border:none;cursor:pointer;">✕ Đóng</button>
+                </div>
+                <h3 id="shared-deck-title" class="text-xl font-bold cyber-font mb-1" style="color:var(--text-primary)"></h3>
+                <p id="shared-deck-meta" class="text-xs mono-font mb-4" style="color:var(--text-secondary)"></p>
+                <div class="flex flex-wrap gap-2.5">
+                    <button onclick="launchSharedDeckQuiz()" class="btn-primary px-4 py-2.5 text-xs cyber-font font-bold">⚡ THI THỬ NGAY</button>
+                    <button onclick="launchSharedDeckPractice()" class="btn-cyber px-4 py-2.5 text-xs rounded-lg cyber-font font-bold">📖 LUYỆN TẬP</button>
+                    <button onclick="launchSharedDeckFlashcard()" class="btn-cyber px-4 py-2.5 text-xs rounded-lg cyber-font font-bold">🃏 FLASHCARD</button>
+                    <button onclick="copySharedDeckLink()" class="px-4 py-2.5 text-xs rounded-lg cyber-font font-bold"
+                        style="background:rgba(0,255,136,0.15);color:var(--neon-green);border:1px solid var(--neon-green);cursor:pointer;">🔗 COPY LINK LỚP</button>
+                </div>
+            </div>
+
+            <!-- PDF Decks & Community Library -->
+            <div class="max-w-3xl mx-auto mt-10 p-6 rounded-2xl text-left glass-card"
+                style="border:1px solid var(--border-primary);">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h3 class="text-base md:text-lg font-bold cyber-font" style="color:var(--accent-1)">
+                            📄 TẠO PHÒNG THI TỪ PDF & THƯ VIỆN CỘNG ĐỒNG
+                        </h3>
+                        <p class="text-xs" style="color:var(--text-secondary)">
+                            Up file PDF/đề cương bất kỳ môn nào → AI tạo đề trắc nghiệm & link chia sẻ cho cả lớp cùng thi!
+                        </p>
+                    </div>
+                    <button onclick="openPdfDeckModal()" class="px-4 py-2 rounded-lg text-xs cyber-font font-bold"
+                        style="background:linear-gradient(135deg,#00f2ff,#ff00ff);color:#000;cursor:pointer;border:none;white-space:nowrap;">
+                        ✨ + TẠO ĐỀ TỪ PDF
+                    </button>
+                </div>
+                <div id="my-decks-wrap" class="hidden mb-4">
+                    <div class="text-[11px] cyber-font uppercase mb-2" style="color:var(--neon-yellow)">⭐ Bộ đề bạn đã tạo</div>
+                    <div id="my-decks-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+                </div>
+                <div>
+                    <div class="text-[11px] cyber-font uppercase mb-2" style="color:var(--accent-3)">🌐 Bộ đề cộng đồng (Làm miễn phí)</div>
+                    <div id="public-decks-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                        <div class="text-xs" style="color:var(--text-muted)">Đang tải thư viện bộ đề...</div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -2035,6 +2105,8 @@
                     <input type="text" id="admin-search" class="cyber-input" style="max-width:250px"
                         placeholder="Tìm kiếm câu hỏi..." oninput="debounceAdminSearch()">
                     <button onclick="openAddModal()" class="btn-primary cyber-font text-sm">+ Thêm câu hỏi</button>
+                    <button onclick="openAiImportModal()" class="px-4 py-2 text-sm rounded-lg cyber-font font-bold"
+                        style="background:linear-gradient(135deg,#00f2ff,#ff00ff);color:#000;">🤖 AI Import Đề</button>
                     <button onclick="exportAdminJSON()"
                         class="btn-cyber px-4 py-2 text-sm rounded-lg cyber-font font-bold">📤 Export JSON</button>
                     <button onclick="document.getElementById('import-file').click()"
@@ -2067,6 +2139,32 @@
                             </tr>
                         </thead>
                         <tbody id="admin-tbody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Orders & Revenue Management -->
+                <div class="dash-card overflow-x-auto mt-6">
+                    <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+                        <h3 class="m-0">💰 Đơn hàng VietQR & Doanh thu PRO</h3>
+                        <div class="flex items-center gap-3">
+                            <span id="admin-revenue-summary" class="text-xs mono-font" style="color:var(--neon-green)">Doanh thu: 0đ</span>
+                            <button onclick="loadAdminOrders()" class="btn-cyber px-3 py-1.5 text-xs rounded-lg cyber-font font-bold">🔄 Tải lại</button>
+                        </div>
+                    </div>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Mã đơn</th>
+                                <th>MSV</th>
+                                <th>Gói</th>
+                                <th>Số tiền</th>
+                                <th>Trạng thái</th>
+                                <th style="width:120px">Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-orders-tbody">
+                            <tr><td colspan="6" class="text-center text-xs" style="color:var(--text-muted)">Chưa có đơn hàng nào.</td></tr>
+                        </tbody>
                     </table>
                 </div>
             </div>
@@ -2192,6 +2290,220 @@
     </div>
 
     <!-- ================================================================
+         PRO UPGRADE & VIETQR MODAL
+         ================================================================ -->
+    <div id="pro-modal" class="admin-modal-overlay hidden">
+        <div class="admin-modal" style="max-width:680px;max-height:90vh;overflow-y:auto;">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold cyber-font flex items-center gap-2" style="color:var(--neon-yellow)">
+                    👑 NÂNG CẤP ONTHIPRO
+                </h3>
+                <button onclick="closeProModal()" class="text-2xl"
+                    style="color:var(--text-muted);cursor:pointer;background:none;border:none;">✕</button>
+            </div>
+
+            <div id="pro-status-banner" class="p-3 rounded-lg mb-4 text-xs mono-font"
+                style="background:rgba(0,242,255,0.08);border:1px solid var(--border-primary);color:var(--text-secondary);">
+                Gói hiện tại: <b style="color:var(--accent-1)">FREE</b> — Học thử 15 câu đầu tiên mỗi môn. Nâng cấp PRO để mở khóa 100% ngân hàng đề!
+            </div>
+
+            <div id="pro-alert-msg" class="hidden p-3 rounded-lg mb-4 text-xs"
+                style="background:rgba(255,170,0,0.12);border:1px solid var(--neon-yellow);color:var(--neon-yellow);"></div>
+
+            <!-- Plan Cards -->
+            <div id="pro-plans-view" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                <div class="p-4 rounded-xl flex flex-col justify-between"
+                    style="background:var(--bg-card);border:1px solid var(--border-accent);">
+                    <div>
+                        <span class="text-[10px] px-2 py-0.5 rounded cyber-font font-bold"
+                            style="background:rgba(0,242,255,0.15);color:var(--accent-1);">PHỔ BIẾN</span>
+                        <h4 class="text-lg font-bold cyber-font mt-2">Gói Cứu Hộ Mùa Thi</h4>
+                        <div class="text-3xl font-black cyber-font my-2" style="color:var(--accent-1)">39.000đ
+                            <span class="text-xs font-normal" style="color:var(--text-muted)">/ 30 ngày</span>
+                        </div>
+                        <ul class="text-xs space-y-1.5 mb-4" style="color:var(--text-secondary)">
+                            <li>✅ Mở khóa <b>100% ngân hàng đề</b> tất cả các môn</li>
+                            <li>✅ Tạo <b>15 bộ đề từ PDF/tháng</b> (tối đa 40 câu/bộ)</li>
+                            <li>✅ Chia sẻ link phòng thi cho <b>cả lớp cùng làm</b></li>
+                            <li>✅ Ôn câu sai thông minh (Spaced Repetition) & huy hiệu <b>PRO 👑</b></li>
+                        </ul>
+                    </div>
+                    <button onclick="createProOrder('exam_pass')" class="btn-primary w-full cyber-font font-bold text-sm">
+                        ⚡ TẠO MÃ VIETQR (39K)
+                    </button>
+                </div>
+
+                <div class="p-4 rounded-xl flex flex-col justify-between"
+                    style="background:var(--bg-card);border:1px solid var(--neon-yellow);box-shadow:0 0 15px rgba(255,170,0,0.12);">
+                    <div>
+                        <span class="text-[10px] px-2 py-0.5 rounded cyber-font font-bold"
+                            style="background:rgba(255,170,0,0.2);color:var(--neon-yellow);">TIẾT KIỆM 50%</span>
+                        <h4 class="text-lg font-bold cyber-font mt-2">Gói Cả Học Kỳ</h4>
+                        <div class="text-3xl font-black cyber-font my-2" style="color:var(--neon-yellow)">79.000đ
+                            <span class="text-xs font-normal" style="color:var(--text-muted)">/ 120 ngày</span>
+                        </div>
+                        <ul class="text-xs space-y-1.5 mb-4" style="color:var(--text-secondary)">
+                            <li>✅ Toàn bộ quyền lợi gói Mùa Thi</li>
+                            <li>✅ Dùng xuyên suốt 4 tháng (giữa kỳ + cuối kỳ)</li>
+                            <li>✅ Mở khóa mọi bộ đề mới cập nhật trong kỳ</li>
+                            <li>✅ Đồng bộ tiến độ & lịch sử đa thiết bị</li>
+                        </ul>
+                    </div>
+                    <button onclick="createProOrder('semester_pass')" class="w-full py-2.5 rounded-lg cyber-font font-bold text-sm"
+                        style="background:linear-gradient(135deg,#ffaa00,#ff00ff);color:#000;cursor:pointer;border:none;">
+                        👑 TẠO MÃ VIETQR (79K)
+                    </button>
+                </div>
+            </div>
+
+            <!-- VietQR Payment View -->
+            <div id="pro-qr-view" class="hidden text-center">
+                <div class="p-4 rounded-xl mb-3" style="background:rgba(255,255,255,0.03);border:1px solid var(--border-primary);">
+                    <p class="text-xs mb-3" style="color:var(--text-secondary)">
+                        Quét mã VietQR bằng app ngân hàng hoặc MoMo/ZaloPay. Hệ thống sẽ tự động kích hoạt PRO ngay khi nhận tiền!
+                    </p>
+                    <img id="pro-qr-img" src="" alt="VietQR" class="mx-auto rounded-lg mb-3" style="max-width:260px;background:#fff;padding:8px;">
+                    <div class="text-xs mono-font space-y-1.5 text-left max-w-sm mx-auto p-3 rounded-lg"
+                        style="background:rgba(0,0,0,0.4);border:1px solid var(--border-secondary);">
+                        <div>Ngân hàng: <b id="pro-qr-bank" style="color:var(--accent-1)"></b></div>
+                        <div>Số tài khoản: <b id="pro-qr-acc" style="color:var(--accent-1)"></b></div>
+                        <div>Chủ TK: <b id="pro-qr-name"></b></div>
+                        <div>Số tiền: <b id="pro-qr-amount" style="color:var(--neon-yellow)"></b></div>
+                        <div class="flex items-center justify-between gap-2 pt-1">
+                            <span>Nội dung CK: <b id="pro-qr-code" style="color:var(--neon-green)"></b></span>
+                            <button onclick="copyOrderCode()" class="px-2 py-0.5 rounded text-[11px]"
+                                style="background:var(--accent-1);color:#000;font-weight:bold;cursor:pointer;border:none;">Copy</button>
+                        </div>
+                    </div>
+                    <div id="pro-qr-polling" class="mt-3 text-xs mono-font" style="color:var(--neon-yellow)">
+                        ⏳ Đang chờ xác nhận chuyển khoản (tự động kiểm tra mỗi 5 giây)...
+                    </div>
+                </div>
+                <button onclick="backToProPlans()" class="btn-cyber px-4 py-2 text-xs rounded-lg cyber-font">← Chọn gói khác</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+         AI IMPORT QUESTIONS MODAL (ADMIN)
+         ================================================================ -->
+    <div id="ai-import-modal" class="admin-modal-overlay hidden">
+        <div class="admin-modal" style="max-width:760px;max-height:90vh;overflow-y:auto;">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold cyber-font flex items-center gap-2" style="color:var(--accent-1)">
+                    🤖 AI IMPORT ĐỀ THI THÔNG MINH
+                </h3>
+                <button onclick="closeAiImportModal()" class="text-2xl"
+                    style="color:var(--text-muted);cursor:pointer;background:none;border:none;">✕</button>
+            </div>
+            <p class="text-xs mb-4" style="color:var(--text-secondary)">
+                Dán văn bản đề cương/đề thi (copy từ PDF, Word, Google Docs) hoặc chọn file <code>.txt/.md</code>. Gemini AI sẽ tự động tách câu hỏi, đáp án A/B/C/D và xác định đáp án đúng!
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+                <div>
+                    <label class="block text-[11px] cyber-font mb-1 uppercase" style="color:var(--accent-1)">Môn học đích</label>
+                    <input type="text" id="ai-import-subject" class="cyber-input" placeholder="VD: network, software_engineering...">
+                </div>
+                <div>
+                    <label class="block text-[11px] cyber-font mb-1 uppercase" style="color:var(--accent-1)">Hoặc tải file .txt / .md</label>
+                    <input type="file" id="ai-import-file" accept=".txt,.md,.csv" class="cyber-input text-xs" onchange="loadAiImportFile(event)">
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="block text-[11px] cyber-font mb-1 uppercase" style="color:var(--accent-1)">Nội dung đề thi thô</label>
+                <textarea id="ai-import-text" class="cyber-input mono-font text-xs" rows="7"
+                    placeholder="Câu 1: Giao thức TCP hoạt động ở tầng nào trong mô hình OSI?&#10;A. Network&#10;B. Transport&#10;C. Session&#10;D. Application&#10;Đáp án: B&#10;..."></textarea>
+            </div>
+            <div class="flex gap-3 mb-4">
+                <button id="ai-import-parse-btn" onclick="runAiImport()" class="btn-primary flex-1 cyber-font font-bold text-sm">
+                    ✨ PHÂN TÍCH BẰNG GEMINI AI
+                </button>
+                <button id="ai-import-save-btn" onclick="saveAiImportedQuestions()" class="hidden flex-1 py-2.5 rounded-lg cyber-font font-bold text-sm"
+                    style="background:var(--neon-green);color:#000;cursor:pointer;border:none;">
+                    💾 LƯU TẤT CẢ VÀO NGÂN HÀNG ĐỀ
+                </button>
+            </div>
+            <div id="ai-import-preview" class="hidden space-y-2 max-h-64 overflow-y-auto p-3 rounded-lg text-xs"
+                style="background:rgba(0,0,0,0.35);border:1px solid var(--border-primary);"></div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+         PDF TO QUIZ DECK MODAL (USER)
+         ================================================================ -->
+    <div id="pdf-deck-modal" class="admin-modal-overlay hidden">
+        <div class="admin-modal" style="max-width:660px;max-height:90vh;overflow-y:auto;">
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="text-lg font-bold cyber-font flex items-center gap-2" style="color:var(--accent-1)">
+                    📄 TẠO PHÒNG THI TỪ FILE PDF / ĐỀ CƯƠNG
+                </h3>
+                <button onclick="closePdfDeckModal()" class="text-2xl"
+                    style="color:var(--text-muted);cursor:pointer;background:none;border:none;">✕</button>
+            </div>
+
+            <div id="pdf-quota-banner" class="p-2.5 rounded-lg mb-4 text-xs mono-font"
+                style="background:rgba(0,242,255,0.08);border:1px solid var(--border-primary);color:var(--text-secondary);">
+                Free: <b>1 bộ đề/tháng</b> (tối đa 15 câu) | PRO (39k): <b>15 bộ đề/tháng</b> (tối đa 40 câu) — Tối đa 5MB/file.
+            </div>
+
+            <div id="pdf-deck-form" class="space-y-3">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] cyber-font mb-1 uppercase" style="color:var(--accent-1)">Tên bộ đề</label>
+                        <input type="text" id="pdf-deck-title" class="cyber-input text-sm" placeholder="VD: Ôn thi giữa kỳ Mạng máy tính">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] cyber-font mb-1 uppercase" style="color:var(--accent-1)">Số câu hỏi muốn tạo</label>
+                        <select id="pdf-deck-count" class="cyber-input text-sm">
+                            <option value="10">10 câu (Nhanh)</option>
+                            <option value="15" selected>15 câu (Chuẩn Free)</option>
+                            <option value="25">25 câu (Gói PRO 👑)</option>
+                            <option value="40">40 câu (Gói PRO 👑)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] cyber-font mb-1 uppercase" style="color:var(--accent-1)">Chọn file PDF / TXT / MD (tối đa 5MB)</label>
+                    <input type="file" id="pdf-deck-file" accept=".pdf,.txt,.md" class="cyber-input text-xs">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] cyber-font mb-1 uppercase" style="color:var(--accent-1)">Hoặc dán trực tiếp nội dung đề cương / slide</label>
+                    <textarea id="pdf-deck-text" class="cyber-input mono-font text-xs" rows="5"
+                        placeholder="Dán nội dung bài giảng, đề cương hoặc danh sách câu hỏi vào đây (tối đa 15.000 ký tự)..."></textarea>
+                </div>
+
+                <label class="flex items-center gap-2 text-xs cursor-pointer" style="color:var(--text-secondary)">
+                    <input type="checkbox" id="pdf-deck-public" checked>
+                    <span>🌐 Chia sẻ vào Thư viện Cộng đồng để các bạn khác cùng ôn thi miễn phí</span>
+                </label>
+
+                <button id="pdf-deck-submit-btn" onclick="submitPdfDeck()" class="btn-primary w-full cyber-font font-bold text-sm py-3">
+                    ✨ TẠO PHÒNG THI & LINK CHIA SẺ
+                </button>
+            </div>
+
+            <!-- Result after deck created -->
+            <div id="pdf-deck-success" class="hidden text-center space-y-3 p-4 rounded-xl"
+                style="background:rgba(0,255,136,0.06);border:1px solid var(--neon-green);">
+                <div class="text-lg font-bold cyber-font" style="color:var(--neon-green)">🎉 TẠO PHÒNG THI THÀNH CÔNG!</div>
+                <div id="pdf-deck-success-meta" class="text-xs mono-font" style="color:var(--text-secondary)"></div>
+                <div class="flex items-center gap-2 p-2.5 rounded-lg" style="background:rgba(0,0,0,0.45);border:1px solid var(--border-primary);">
+                    <input type="text" id="pdf-deck-share-url" readonly class="bg-transparent text-xs mono-font flex-1 outline-none" style="color:var(--accent-1)">
+                    <button onclick="copyGeneratedDeckUrl()" class="px-3 py-1 rounded text-xs font-bold"
+                        style="background:var(--accent-1);color:#000;cursor:pointer;border:none;">Copy Link</button>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2.5 pt-2">
+                    <button onclick="openGeneratedDeckNow('quiz')" class="btn-primary px-4 py-2 text-xs cyber-font font-bold">⚡ Vào thi ngay</button>
+                    <button onclick="openGeneratedDeckNow('practice')" class="btn-cyber px-4 py-2 text-xs rounded-lg cyber-font font-bold">📖 Luyện tập</button>
+                    <button onclick="openGeneratedDeckNow('flashcard')" class="btn-cyber px-4 py-2 text-xs rounded-lg cyber-font font-bold">🃏 Flashcard</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================
          JAVASCRIPT — MAIN APPLICATION LOGIC (IIFE)
          ================================================================ -->
     <script>
@@ -2215,11 +2527,9 @@
             let authMsv = localStorage.getItem('uet_auth_msv') || '';
             let authName = localStorage.getItem('uet_auth_name') || '';
 
-            const SECRET_KEY = CryptoJS.enc.Utf8.parse('UET_PROCTOR_2026');
-            const IV = CryptoJS.enc.Utf8.parse('1234567890123456');
-
-            const ADMIN_KEY = 'UET_MASTER';
-            let adminAuthenticated = false;
+            // Secrets đã được chuyển hoàn toàn sang server-side
+            // Admin auth bằng server token, không hardcode key ở frontend
+            let adminToken = '';  // Nhận từ server sau khi admin login
             let adminSearchTimer = null;
 
             // ============================================================
@@ -2406,23 +2716,25 @@
                 if (bar) bar.style.width = pct + '%';
             }
 
-            function decryptPayload(encryptedStr) {
-                try {
-                    const decrypted = CryptoJS.AES.decrypt(encryptedStr, SECRET_KEY, {
-                        iv: IV, mode: CryptoJS.mode.CBC, padding: CryptoJS.pad.Pkcs7
-                    });
-                    return JSON.parse(decrypted.toString(CryptoJS.enc.Utf8));
-                } catch (e) { return null; }
-            }
-
-            async function fetchDecryptedQuestions(subject) {
-                const res = await fetch('/api/questions/' + subject);
-                const data = await res.json();
-                if (!data.payload) throw new Error('Không có dữ liệu cho môn này');
-                const dec = CryptoJS.AES.decrypt(data.payload, SECRET_KEY, {
-                    iv: IV, mode: CryptoJS.mode.CBC, padding: CryptoJS.pad.Pkcs7
+            async function fetchQuestions(subject) {
+                if (!authToken) throw new Error('Chưa đăng nhập!');
+                const res = await fetch('/api/questions/' + encodeURIComponent(subject), {
+                    headers: { 'Authorization': 'Bearer ' + authToken }
                 });
-                return JSON.parse(dec.toString(CryptoJS.enc.Utf8));
+                if (!res.ok) throw new Error('Lỗi tải đề: ' + res.status);
+                const data = await res.json();
+                if (!data.questions || data.questions.length === 0) throw new Error('Không có dữ liệu cho môn này');
+
+                // Hiển thị banner mời mở khóa full ngân hàng đề nếu user Free bị giới hạn câu hỏi
+                var banner = document.getElementById('free-limit-banner');
+                var bannerText = document.getElementById('free-limit-banner-text');
+                if (banner && data.is_limited) {
+                    bannerText.innerHTML = 'Bạn đang học thử bản <b>Miễn phí (' + data.questions.length + '/' + data.total_in_bank + ' câu)</b> của môn này. Nâng cấp PRO để mở khóa toàn bộ <b>' + data.total_in_bank + ' câu</b>!';
+                    banner.classList.remove('hidden');
+                } else if (banner) {
+                    banner.classList.add('hidden');
+                }
+                return data.questions;
             }
 
             async function kickUser(reason) {
@@ -2595,6 +2907,7 @@
                     localStorage.setItem('uet_auth_msv', authMsv);
                     localStorage.setItem('uet_auth_name', authName);
                     await loadUserDataFromServer();
+                    updatePlanUI(data);
                     showLoggedInState();
                     liveLog('🔓 Đăng nhập thành công: ' + authMsv, 'ok');
                 } catch (e) {
@@ -2629,6 +2942,7 @@
                     localStorage.setItem('uet_auth_token', authToken);
                     localStorage.setItem('uet_auth_msv', authMsv);
                     localStorage.setItem('uet_auth_name', authName);
+                    updatePlanUI(data);
                     showLoggedInState();
                     liveLog('✅ Đăng ký thành công: ' + authMsv, 'ok');
                 } catch (e) {
@@ -2656,19 +2970,25 @@
                 document.getElementById('user-display-msv').textContent = authMsv;
                 document.getElementById('user-avatar').textContent = (authName || '?').charAt(0).toUpperCase();
                 state.studentId = authMsv;
+                // Reset custom deck flag when starting a standard subject test
+                state.activeDeckId = null;
                 state.studentName = authName;
+                if (typeof loadDeckLibraries === 'function') loadDeckLibraries();
             }
 
             async function autoLogin() {
                 if (!authToken) return;
                 try {
-                    var res = await fetch('/api/auth/me?token=' + encodeURIComponent(authToken));
+                    var res = await fetch('/api/auth/me', {
+                        headers: { 'Authorization': 'Bearer ' + authToken }
+                    });
                     if (!res.ok) { window.doLogout(); return; }
                     var data = await res.json();
                     authMsv = data.msv; authName = data.name;
                     localStorage.setItem('uet_auth_msv', authMsv);
                     localStorage.setItem('uet_auth_name', authName);
                     await loadUserDataFromServer();
+                    updatePlanUI(data);
                     showLoggedInState();
                     liveLog('🔓 Auto-login: ' + authMsv, 'ok');
                 } catch (e) {
@@ -2716,7 +3036,9 @@
             async function loadUserDataFromServer() {
                 if (!authToken || !authMsv) return;
                 try {
-                    var res = await fetch('/api/user-data/' + authMsv + '?token=' + encodeURIComponent(authToken));
+                    var res = await fetch('/api/user-data/' + encodeURIComponent(authMsv), {
+                        headers: { 'Authorization': 'Bearer ' + authToken }
+                    });
                     if (!res.ok) return;
                     var data = await res.json();
                     // Populate localStorage with server data
@@ -2741,17 +3063,14 @@
                 if (!authMsv) return alert('Vui lòng đăng nhập trước!');
                 const subject = document.getElementById('subject-choice').value;
 
+                // Reset custom deck flag when starting a standard subject test
+                state.activeDeckId = null;
                 state.studentName = authName;
                 state.studentId = authMsv;
                 state.currentSubject = subject;
 
-                // GOD MODE
-                if (authMsv === 'UET_MASTER') {
-                    state.isMaster = true;
-                    liveLog('💎 GOD MODE: ACTIVATED — SECURITY BYPASS ENABLED', 'ok');
-                } else {
-                    state.isMaster = false;
-                }
+                // Anti-cheat luôn bật cho mọi user
+                state.isMaster = false;
 
                 // Show loading spinner
                 const startBtn = document.getElementById('start-btn');
@@ -2769,19 +3088,11 @@
                 };
 
                 try {
-                    const res = await fetch('/api/questions/' + subject);
-                    const data = await res.json();
+                    const questions = await fetchQuestions(subject);
 
-                    if (!data.payload) {
+                    if (!questions || questions.length === 0) {
                         restoreBtn();
                         alert('Môn này hiện chưa có đề thi trên hệ thống!');
-                        return;
-                    }
-
-                    const questions = decryptPayload(data.payload);
-                    if (!questions) {
-                        restoreBtn();
-                        alert('Lỗi giải mã dữ liệu!');
                         return;
                     }
 
@@ -2846,7 +3157,7 @@
                 fetch('/api/submit-choice', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ q_id: q_id, choice: val, mssv: state.studentId, type: isFill ? 'short_answer' : 'multiple_choice' })
+                    body: JSON.stringify({ token: authToken, q_id: q_id, choice: val, mssv: state.studentId, type: isFill ? 'short_answer' : 'multiple_choice' })
                 }).catch(function () { });
 
                 state.cur++;
@@ -2963,40 +3274,53 @@
                 state.testing = false;
                 clearInterval(state.timer);
 
-                var qIds = state.activeQs.map(function (q) { return q.q_id; });
+                // Gửi tất cả câu trả lời lên server để chấm điểm SERVER-SIDE
+                var answersPayload = state.activeQs.map(function (q, i) {
+                    return { q_id: q.q_id, choice: state.ans[i] };
+                });
 
                 try {
-                    var response = await fetch('/api/get-answers', {
+                    var gradeUrl = state.activeDeckId
+                        ? ('/api/decks/' + encodeURIComponent(state.activeDeckId) + '/grade')
+                        : '/api/grade-quiz';
+                    var response = await fetch(gradeUrl, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ q_ids: qIds, mssv: state.studentId })
+                        body: JSON.stringify({
+                            token: authToken,
+                            subject: state.currentSubject,
+                            answers: answersPayload
+                        })
                     });
-                    var correctAnswersMap = await response.json();
+                    var gradeResult = await response.json();
 
-                    if (correctAnswersMap.error) {
-                        alert('Server báo lỗi: ' + correctAnswersMap.error);
+                    if (!response.ok || gradeResult.error) {
+                        alert('Server báo lỗi: ' + (gradeResult.detail || gradeResult.error || 'Unknown'));
                         return;
                     }
 
                     window.showSection('result');
-                    var correct = 0;
+                    var correct = gradeResult.correct;
+                    var total = gradeResult.total;
+                    var serverResults = gradeResult.results || [];
                     var reviewHtml = '';
                     var letters = ['A', 'B', 'C', 'D', 'E'];
 
-                    state.activeQs.forEach(function (q, i) {
-                        var userChoice = state.ans[i];
-                        var rightChoice = correctAnswersMap[q.q_id];
-                        var isFill = q.type === 'short_answer';
+                    // Store server results for AI explain
+                    state.gradeResults = serverResults;
+
+                    serverResults.forEach(function (r, i) {
+                        var q = state.activeQs[i] || {};
+                        var isFill = r.type === 'short_answer';
 
                         if (isFill) {
-                            // Fill questions: show both answers for manual comparison (not auto-graded)
-                            var ansData = rightChoice; // This is {type: 'short_answer', ans: '...'} from server
-                            var correctText = (ansData && ansData.ans) ? ansData.ans : (typeof rightChoice === 'string' ? rightChoice : 'N/A');
-                            var userText = typeof userChoice === 'string' ? userChoice : 'Bỏ trống';
+                            var correctChoice = r.correct_choice;
+                            var correctText = (correctChoice && correctChoice.ans) ? correctChoice.ans : 'N/A';
+                            var userText = typeof r.user_choice === 'string' ? r.user_choice : 'Bỏ trống';
 
                             reviewHtml += '<div class="review-card" style="border-left:3px solid var(--neon-yellow)">' +
                                 '<div class="flex items-center gap-2 mb-2"><span class="fill-badge">📝 FILL</span></div>' +
-                                '<p class="font-bold text-sm mb-3">' + (i + 1) + '. ' + q.q + '</p>' +
+                                '<p class="font-bold text-sm mb-3">' + (i + 1) + '. ' + (r.q || q.q || '') + '</p>' +
                                 '<div class="mb-2"><span class="text-xs uppercase font-bold" style="color:var(--text-muted)">Bạn trả lời:</span></div>' +
                                 '<div class="fill-user-answer mb-3">' + (userText || '<em style="color:var(--text-muted)">Không trả lời</em>') + '</div>' +
                                 '<div class="mb-2"><span class="text-xs uppercase font-bold" style="color:var(--neon-green)">Đáp án tham khảo:</span></div>' +
@@ -3005,21 +3329,23 @@
                                 '<div id="result-explain-' + i + '"></div>' +
                                 '</div>';
                         } else {
-                            // MCQ: auto-grade as before
-                            var isCorrect = userChoice === rightChoice;
+                            var isCorrect = r.is_correct;
+                            var userChoice = r.user_choice;
+                            var rightChoice = r.correct_choice;
+                            var options = r.options || q.options || [];
+
                             if (isCorrect) {
-                                correct++;
-                                trackSRCorrect(q.q_id);
+                                trackSRCorrect(r.q_id);
                             } else {
-                                saveWrongQuestion(q, rightChoice, state.currentSubject);
-                                resetSRStreak(q.q_id);
+                                saveWrongQuestion({q_id: r.q_id, q: r.q || q.q, options: options}, rightChoice, state.currentSubject);
+                                resetSRStreak(r.q_id);
                             }
 
-                            var userAnsText = userChoice === -1 ? 'Bỏ trống' : q.options[userChoice];
-                            var correctAnsText = q.options[rightChoice] !== undefined ? q.options[rightChoice] : 'N/A';
+                            var userAnsText = userChoice === -1 ? 'Bỏ trống' : (options[userChoice] || 'N/A');
+                            var correctAnsText = options[rightChoice] !== undefined ? options[rightChoice] : 'N/A';
 
                             reviewHtml += '<div class="review-card ' + (isCorrect ? 'correct' : 'wrong') + '">' +
-                                '<p class="font-bold text-sm mb-2">' + (i + 1) + '. ' + q.q + '</p>' +
+                                '<p class="font-bold text-sm mb-2">' + (i + 1) + '. ' + (r.q || q.q || '') + '</p>' +
                                 '<p class="text-sm" style="color:' + (isCorrect ? 'var(--neon-green)' : 'var(--neon-red)') + '">▸ Bạn chọn: ' + userAnsText + '</p>' +
                                 (!isCorrect ? '<p class="text-xs mt-1 italic" style="color:var(--accent-1)">▸ Đúng: ' + correctAnsText + '</p>' : '') +
                                 '<div class="mt-2"><button class="btn-ai-explain" onclick="explainResultQuestion(' + i + ')">🤖 Explain with AI</button></div>' +
@@ -3028,26 +3354,8 @@
                         }
                     });
 
-                    var total = state.activeQs.length;
-
-                    // Submit to server
-                    await fetch('/api/submit', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            user: state.studentName,
-                            mssv: state.studentId,
-                            subject: state.currentSubject,
-                            score: correct + '/' + total,
-                            correct: correct,
-                            total: total,
-                            timestamp: new Date().toISOString(),
-                            status: 'COMPLETED'
-                        })
-                    });
-
                     // Animate score
-                    var pct = correct / total;
+                    var pct = total > 0 ? correct / total : 0;
                     var scoreEl = document.getElementById('res-score');
                     var ringFg = document.getElementById('score-ring-fg');
                     var verdict = document.getElementById('res-verdict');
@@ -3112,6 +3420,7 @@
                 };
 
                 try {
+                    behaviorSummary.token = authToken;
                     var response = await fetch('/api/analyze-integrity', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
@@ -3146,48 +3455,32 @@
                 if (!container) return;
                 if (container.innerHTML) { container.innerHTML = ''; return; } // toggle
 
-                var correctIdx = null;
-                try {
-                    var response = await fetch('/api/get-answers', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ q_ids: [q.q_id], mssv: state.studentId })
-                    });
-                    var ansMap = await response.json();
-                    correctIdx = ansMap[q.q_id];
-                } catch (e) { }
+                // Use stored server results instead of calling get-answers again
+                var r = (state.gradeResults || [])[idx];
+                var correctAnsText = r ? (r.correct_choice && r.correct_choice.ans ? r.correct_choice.ans : (r.options ? r.options[r.correct_choice] : 'N/A')) : 'N/A';
+                var userAnsText = r ? (r.user_choice === -1 ? 'Bỏ trống' : (r.options ? r.options[r.user_choice] : (typeof r.user_choice === 'string' ? r.user_choice : 'Bỏ trống'))) : 'Bỏ trống';
 
                 container.innerHTML = '<div class="ai-explain-box"><span class="dot-pulse" style="color:var(--text-muted)">Đang hỏi AI</span></div>';
-
-                var isFill = q.type === 'short_answer';
-                var correctAnsText = 'N/A';
-                var userAnsText = 'Bỏ trống';
-
-                if (isFill) {
-                    if (correctIdx && typeof correctIdx === 'object' && correctIdx.ans) {
-                        correctAnsText = correctIdx.ans;
-                    } else if (typeof correctIdx === 'string') {
-                        correctAnsText = correctIdx;
-                    }
-                    userAnsText = typeof state.ans[idx] === 'string' ? state.ans[idx] : 'Bỏ trống';
-                } else {
-                    correctAnsText = correctIdx !== null ? (q.options[correctIdx] || 'N/A') : 'N/A';
-                    userAnsText = state.ans[idx] >= 0 ? q.options[state.ans[idx]] : 'Bỏ trống';
-                }
 
                 try {
                     var res = await fetch('/api/explain', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
+                            token: authToken,
                             question: q.q,
-                            options: isFill ? [] : q.options,
+                            options: r.type === 'short_answer' ? [] : r.options,
                             correct_answer: correctAnsText,
                             user_answer: userAnsText
                         })
                     });
                     var data = await res.json();
-                    container.innerHTML = '<div class="ai-explain-box">' + (data.explanation || 'Không có giải thích.') + '</div>';
+                    if (res.status === 402) {
+                        container.innerHTML = '<div class="ai-explain-box" style="color:var(--neon-yellow)">👑 ' + (data.detail || 'Hết lượt AI miễn phí hôm nay!') + '</div>';
+                        window.openProModal(data.detail);
+                    } else {
+                        container.innerHTML = '<div class="ai-explain-box">' + (data.explanation || 'Không có giải thích.') + '</div>';
+                    }
                 } catch (err) {
                     container.innerHTML = '<div class="ai-explain-box" style="color:var(--neon-red)">⚠️ Không thể kết nối AI.</div>';
                 }
@@ -3210,6 +3503,7 @@
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
+                            token: authToken,
                             question: q.q,
                             options: q.options,
                             correct_answer: q.ansIdx !== undefined ? q.options[q.ansIdx] : 'N/A',
@@ -3217,7 +3511,12 @@
                         })
                     });
                     var data = await res.json();
-                    container.innerHTML = '<div class="ai-explain-box mt-4">' + (data.explanation || 'Không có giải thích.') + '</div>';
+                    if (res.status === 402) {
+                        container.innerHTML = '<div class="ai-explain-box mt-4" style="color:var(--neon-yellow)">👑 ' + (data.detail || 'Hết lượt AI miễn phí hôm nay!') + '</div>';
+                        window.openProModal(data.detail);
+                    } else {
+                        container.innerHTML = '<div class="ai-explain-box mt-4">' + (data.explanation || 'Không có giải thích.') + '</div>';
+                    }
                 } catch (err) {
                     container.innerHTML = '<div class="ai-explain-box mt-4" style="color:var(--neon-red)">⚠️ Không thể kết nối AI.</div>';
                 }
@@ -3234,6 +3533,7 @@
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
+                        token: authToken,
                         question: question,
                         options: options,
                         correct_answer: correctAnswer,
@@ -3275,12 +3575,12 @@
                 }
 
                 try {
-                    var qs = await fetchDecryptedQuestions(subj);
+                    var qs = await fetchQuestions(subj);
                     var qIds = qs.map(function (q) { return q.q_id; });
                     var ansRes = await fetch('/api/get-answers', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ q_ids: qIds, mssv: 'flashcard' })
+                        body: JSON.stringify({ token: authToken, q_ids: qIds })
                     });
                     var ansMap = await ansRes.json();
                     fcState.cards = qs.map(function (q) { return { q: q.q, options: q.options, ansIdx: ansMap[q.q_id], q_id: q.q_id, type: q.type || 'multiple_choice' }; });
@@ -3386,12 +3686,12 @@
                 var subj = document.getElementById('prac-subject').value;
                 pracState.subject = subj;
                 try {
-                    var qs = await fetchDecryptedQuestions(subj);
+                    var qs = await fetchQuestions(subj);
                     var qIds = qs.map(function (q) { return q.q_id; });
                     var ansRes = await fetch('/api/get-answers', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ q_ids: qIds, mssv: 'practice' })
+                        body: JSON.stringify({ token: authToken, q_ids: qIds })
                     });
                     var ansMap = await ansRes.json();
                     pracState.qs = qs.map(function (q) { return Object.assign({}, q, { ansIdx: ansMap[q.q_id] }); }).sort(function () { return 0.5 - Math.random(); });
@@ -3630,7 +3930,12 @@
                         })
                     });
                     var data = await res.json();
-                    container.innerHTML = '<div class="ai-explain-box">' + (data.explanation || 'Không có giải thích.') + '</div>';
+                    if (res.status === 402) {
+                        container.innerHTML = '<div class="ai-explain-box" style="color:var(--neon-yellow)">👑 ' + (data.detail || 'Hết lượt AI miễn phí hôm nay!') + '</div>';
+                        window.openProModal(data.detail);
+                    } else {
+                        container.innerHTML = '<div class="ai-explain-box">' + (data.explanation || 'Không có giải thích.') + '</div>';
+                    }
                 } catch (err) {
                     container.innerHTML = '<div class="ai-explain-box" style="color:var(--neon-red)">⚠️ Không thể kết nối AI.</div>';
                 }
@@ -3944,6 +4249,7 @@
                     document.getElementById('admin-auth').classList.add('hidden');
                     document.getElementById('admin-panel').classList.remove('hidden');
                     loadAdminQuestions();
+                    loadAdminOrders();
                     liveLog('🔓 Admin panel unlocked', 'ok');
                 } else {
                     alert('⛔ Admin key không hợp lệ!');
@@ -3960,7 +4266,9 @@
                 if (search) url += 'search=' + encodeURIComponent(search);
 
                 try {
-                    var res = await fetch(url);
+                    var res = await fetch(url, {
+                        headers: { 'Authorization': 'Bearer ' + adminToken }
+                    });
                     var questions = await res.json();
                     renderAdminTable(questions);
                 } catch (e) {
@@ -4027,7 +4335,9 @@
             window.editAdminQuestion = async function (id) {
                 if (!id) return;
                 try {
-                    var res = await fetch('/api/admin/questions?search=' + encodeURIComponent(id));
+                    var res = await fetch('/api/admin/questions?search=' + encodeURIComponent(id), {
+                        headers: { 'Authorization': 'Bearer ' + adminToken }
+                    });
                     var questions = await res.json();
                     var q = questions.find(function (x) { return (x.id || x._id || x.q_id) === id; });
                     if (!q) { alert('Không tìm thấy câu hỏi!'); return; }
@@ -4054,7 +4364,7 @@
                     await fetch('/api/admin/question/' + id, {
                         method: 'DELETE',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ admin_key: ADMIN_KEY })
+                        body: JSON.stringify({ admin_token: adminToken })
                     });
                     liveLog('🗑️ Đã xóa câu hỏi ' + id, 'ok');
                     loadAdminQuestions();
@@ -4072,7 +4382,7 @@
                 var payload = {
                     q: q,
                     subject: subject,
-                    admin_key: ADMIN_KEY,
+                    admin_token: adminToken,
                     type: qType
                 };
 
@@ -4116,7 +4426,9 @@
 
             window.exportAdminJSON = async function () {
                 try {
-                    var res = await fetch('/api/admin/questions');
+                    var res = await fetch('/api/admin/questions', {
+                        headers: { 'Authorization': 'Bearer ' + adminToken }
+                    });
                     var questions = await res.json();
                     var blob = new Blob([JSON.stringify(questions, null, 2)], { type: 'application/json' });
                     var url = URL.createObjectURL(blob);
@@ -4149,7 +4461,7 @@
                                     options: q.options,
                                     answer: q.answer !== undefined ? q.answer : (q.ans !== undefined ? q.ans : 0),
                                     subject: q.subject || 'network',
-                                    admin_key: ADMIN_KEY
+                                    admin_token: adminToken
                                 })
                             });
                             success++;
@@ -4169,7 +4481,7 @@
                     await fetch('/api/admin/subjects', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ name: name, admin_key: ADMIN_KEY })
+                        body: JSON.stringify({ name: name, admin_token: adminToken })
                     });
                     liveLog('✅ Đã thêm môn: ' + name, 'ok');
                     document.getElementById('new-subject-name').value = '';
@@ -4340,7 +4652,12 @@
                     var data = await res.json();
                     loadingEl.classList.add('hidden');
                     textEl.classList.remove('hidden');
-                    textEl.textContent = data.analysis || 'Không có dữ liệu phân tích.';
+                    if (res.status === 402) {
+                        textEl.innerHTML = '<span style="color:var(--neon-yellow)">👑 ' + (data.detail || 'Hết lượt AI miễn phí hôm nay!') + '</span>';
+                        window.openProModal(data.detail);
+                    } else {
+                        textEl.textContent = data.analysis || 'Không có dữ liệu phân tích.';
+                    }
                 } catch (err) {
                     loadingEl.classList.add('hidden');
                     textEl.classList.remove('hidden');
@@ -4348,6 +4665,617 @@
                 }
                 btn.disabled = false;
                 btn.innerHTML = '🤖 AI PHÂN TÍCH';
+            };
+
+            // ============================================================
+            // 19B. PRO PLAN, VIETQR BILLING, ADMIN ORDERS & AI IMPORT
+            // ============================================================
+            var currentPlanInfo = { plan: 'free', is_pro: false, pro_expires_at: null };
+            var activeOrderCode = '';
+            var orderPollTimer = null;
+            var aiImportedPreview = [];
+
+            function updatePlanUI(info) {
+                if (!info) return;
+                currentPlanInfo = {
+                    plan: info.plan || 'free',
+                    is_pro: !!info.is_pro,
+                    pro_expires_at: info.pro_expires_at || null,
+                    ai_explain_remaining: info.ai_explain_remaining,
+                    decks_remaining_month: info.decks_remaining_month,
+                    deck_monthly_limit: info.deck_monthly_limit
+                };
+                var btn = document.getElementById('nav-pro-btn');
+                var banner = document.getElementById('pro-status-banner');
+                if (currentPlanInfo.is_pro) {
+                    var expDate = currentPlanInfo.pro_expires_at
+                        ? new Date(currentPlanInfo.pro_expires_at * 1000).toLocaleDateString('vi-VN')
+                        : '';
+                    if (btn) {
+                        btn.innerHTML = '👑 PRO ACTIVE';
+                        btn.style.background = 'linear-gradient(135deg,#00ff88,#00f2ff)';
+                    }
+                    if (banner) {
+                        banner.innerHTML = '🎉 Tài khoản của bạn đang ở gói <b style="color:var(--neon-green)">PRO 👑</b> (Hết hạn: <b>' + expDate + '</b>) — Đã mở khóa 100% ngân hàng đề!';
+                    }
+                    var freeBanner = document.getElementById('free-limit-banner');
+                    if (freeBanner) freeBanner.classList.add('hidden');
+                } else {
+                    var limitQ = info.free_question_limit || 15;
+                    if (btn) {
+                        btn.innerHTML = '👑 Mở khóa FULL';
+                        btn.style.background = 'linear-gradient(135deg,#ffaa00,#ff00ff)';
+                    }
+                    if (banner) {
+                        banner.innerHTML = 'Gói hiện tại: <b style="color:var(--accent-1)">FREE</b> — Học thử <b>' + limitQ + ' câu đầu tiên</b> mỗi môn. Nâng cấp PRO để mở khóa 100% ngân hàng đề!';
+                    }
+                }
+            }
+
+            window.openProModal = function (alertMessage) {
+                var alertEl = document.getElementById('pro-alert-msg');
+                if (alertMessage) {
+                    alertEl.textContent = '⚠️ ' + alertMessage;
+                    alertEl.classList.remove('hidden');
+                } else {
+                    alertEl.classList.add('hidden');
+                }
+                window.backToProPlans();
+                document.getElementById('pro-modal').classList.remove('hidden');
+            };
+
+            window.closeProModal = function () {
+                if (orderPollTimer) { clearInterval(orderPollTimer); orderPollTimer = null; }
+                document.getElementById('pro-modal').classList.add('hidden');
+            };
+
+            window.backToProPlans = function () {
+                if (orderPollTimer) { clearInterval(orderPollTimer); orderPollTimer = null; }
+                document.getElementById('pro-plans-view').classList.remove('hidden');
+                document.getElementById('pro-qr-view').classList.add('hidden');
+            };
+
+            window.createProOrder = async function (planId) {
+                if (!authToken) {
+                    alert('Vui lòng đăng nhập tài khoản sinh viên trước khi nâng cấp PRO!');
+                    window.closeProModal();
+                    window.showSection('home');
+                    return;
+                }
+                try {
+                    var res = await fetch('/api/billing/create-order', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': 'Bearer ' + authToken
+                        },
+                        body: JSON.stringify({ plan_id: planId })
+                    });
+                    var data = await res.json();
+                    if (!res.ok) { alert(data.detail || 'Không thể tạo đơn hàng!'); return; }
+
+                    activeOrderCode = data.order_code;
+                    document.getElementById('pro-qr-img').src = data.qr_url;
+                    document.getElementById('pro-qr-bank').textContent = data.bank.bank_id;
+                    document.getElementById('pro-qr-acc').textContent = data.bank.account_no;
+                    document.getElementById('pro-qr-name').textContent = data.bank.account_name;
+                    document.getElementById('pro-qr-amount').textContent = Number(data.amount).toLocaleString('vi-VN') + 'đ';
+                    document.getElementById('pro-qr-code').textContent = data.order_code;
+                    document.getElementById('pro-qr-polling').innerHTML = '⏳ Đang chờ xác nhận chuyển khoản (tự động kiểm tra mỗi 5 giây)...';
+                    document.getElementById('pro-qr-polling').style.color = 'var(--neon-yellow)';
+
+                    document.getElementById('pro-plans-view').classList.add('hidden');
+                    document.getElementById('pro-qr-view').classList.remove('hidden');
+
+                    if (orderPollTimer) clearInterval(orderPollTimer);
+                    orderPollTimer = setInterval(function () { pollOrderStatus(activeOrderCode); }, 5000);
+                } catch (e) {
+                    alert('Lỗi tạo mã VietQR: ' + e.message);
+                }
+            };
+
+            async function pollOrderStatus(code) {
+                if (!code || !authToken) return;
+                try {
+                    var res = await fetch('/api/billing/status/' + encodeURIComponent(code), {
+                        headers: { 'Authorization': 'Bearer ' + authToken }
+                    });
+                    if (!res.ok) return;
+                    var data = await res.json();
+                    if (data.status === 'paid') {
+                        clearInterval(orderPollTimer);
+                        orderPollTimer = null;
+                        updatePlanUI(data);
+                        var pollEl = document.getElementById('pro-qr-polling');
+                        pollEl.innerHTML = '🎉 THANH TOÁN THÀNH CÔNG! Tài khoản PRO đã được kích hoạt!';
+                        pollEl.style.color = 'var(--neon-green)';
+                        liveLog('👑 PRO Activated: ' + code, 'ok');
+                    }
+                } catch (e) { /* silent */ }
+            }
+
+            window.copyOrderCode = function () {
+                if (!activeOrderCode) return;
+                navigator.clipboard.writeText(activeOrderCode).then(function () {
+                    liveLog('📋 Đã copy nội dung CK: ' + activeOrderCode, 'ok');
+                });
+            };
+
+            // --- ADMIN ORDERS ---
+            window.loadAdminOrders = async function () {
+                if (!adminAuthenticated || !adminToken) return;
+                try {
+                    var res = await fetch('/api/admin/orders', {
+                        headers: { 'Authorization': 'Bearer ' + adminToken }
+                    });
+                    if (!res.ok) return;
+                    var data = await res.json();
+                    var summary = data.summary || {};
+                    document.getElementById('admin-revenue-summary').textContent =
+                        'Doanh thu: ' + Number(summary.total_revenue || 0).toLocaleString('vi-VN') + 'đ' +
+                        ' | Đã duyệt: ' + (summary.paid_count || 0) +
+                        ' | Chờ duyệt: ' + (summary.pending_count || 0);
+
+                    var tbody = document.getElementById('admin-orders-tbody');
+                    var orders = data.orders || [];
+                    if (!orders.length) {
+                        tbody.innerHTML = '<tr><td colspan="6" class="text-center text-xs" style="color:var(--text-muted)">Chưa có đơn hàng nào.</td></tr>';
+                        return;
+                    }
+                    tbody.innerHTML = orders.map(function (o) {
+                        var isPaid = o.status === 'paid';
+                        var badge = isPaid
+                            ? '<span style="color:var(--neon-green);font-weight:bold;">✅ ĐÃ THANH TOÁN</span>'
+                            : '<span style="color:var(--neon-yellow);font-weight:bold;">⏳ CHỜ DUYỆT</span>';
+                        var actionBtn = isPaid
+                            ? '<span class="text-xs" style="color:var(--text-muted)">Hoàn tất</span>'
+                            : '<button onclick="approveAdminOrder(\'' + o.order_code + '\')" class="px-2.5 py-1 rounded text-xs font-bold" style="background:var(--neon-green);color:#000;cursor:pointer;border:none;">✅ Duyệt PRO</button>';
+                        return '<tr>' +
+                            '<td class="mono-font text-xs">' + o.order_code + '</td>' +
+                            '<td class="mono-font text-xs">' + o.mssv + '</td>' +
+                            '<td class="text-xs">' + o.plan_name + '</td>' +
+                            '<td class="mono-font text-xs">' + Number(o.amount).toLocaleString('vi-VN') + 'đ</td>' +
+                            '<td class="text-xs">' + badge + '</td>' +
+                            '<td>' + actionBtn + '</td>' +
+                            '</tr>';
+                    }).join('');
+                } catch (e) {
+                    console.error('Error loading admin orders:', e);
+                }
+            };
+
+            window.approveAdminOrder = async function (orderCode) {
+                if (!confirm('Xác nhận đã nhận tiền và kích hoạt PRO cho đơn ' + orderCode + '?')) return;
+                try {
+                    var res = await fetch('/api/admin/orders/' + encodeURIComponent(orderCode) + '/approve', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': 'Bearer ' + adminToken
+                        },
+                        body: JSON.stringify({})
+                    });
+                    var data = await res.json();
+                    if (!res.ok) { alert(data.detail || 'Lỗi duyệt đơn!'); return; }
+                    alert('✅ ' + data.message);
+                    loadAdminOrders();
+                } catch (e) {
+                    alert('Lỗi kết nối: ' + e.message);
+                }
+            };
+
+            // --- ADMIN AI IMPORT ---
+            window.openAiImportModal = function () {
+                aiImportedPreview = [];
+                document.getElementById('ai-import-text').value = '';
+                document.getElementById('ai-import-file').value = '';
+                document.getElementById('ai-import-preview').innerHTML = '';
+                document.getElementById('ai-import-preview').classList.add('hidden');
+                document.getElementById('ai-import-save-btn').classList.add('hidden');
+                var currentFilter = document.getElementById('admin-subject-filter').value;
+                document.getElementById('ai-import-subject').value = currentFilter || 'network';
+                document.getElementById('ai-import-modal').classList.remove('hidden');
+            };
+
+            window.closeAiImportModal = function () {
+                document.getElementById('ai-import-modal').classList.add('hidden');
+            };
+
+            window.loadAiImportFile = function (event) {
+                var file = event.target.files[0];
+                if (!file) return;
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById('ai-import-text').value = e.target.result || '';
+                };
+                reader.readAsText(file, 'UTF-8');
+            };
+
+            window.runAiImport = async function () {
+                var rawText = document.getElementById('ai-import-text').value.trim();
+                var subject = document.getElementById('ai-import-subject').value.trim() || 'general';
+                if (rawText.length < 20) {
+                    alert('Vui lòng dán nội dung đề thi (ít nhất 20 ký tự)!');
+                    return;
+                }
+                var btn = document.getElementById('ai-import-parse-btn');
+                btn.disabled = true;
+                btn.innerHTML = '⏳ GEMINI AI ĐANG TÁCH CÂU HỎI...';
+
+                try {
+                    var res = await fetch('/api/admin/import-ai', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': 'Bearer ' + adminToken
+                        },
+                        body: JSON.stringify({ raw_text: rawText, subject: subject })
+                    });
+                    var data = await res.json();
+                    if (!res.ok) { alert(data.detail || 'Lỗi phân tích AI!'); return; }
+
+                    aiImportedPreview = data.questions || [];
+                    var previewEl = document.getElementById('ai-import-preview');
+                    if (!aiImportedPreview.length) {
+                        previewEl.innerHTML = '<div style="color:var(--neon-red)">Không tách được câu hỏi nào. Hãy thử văn bản rõ hơn!</div>';
+                        previewEl.classList.remove('hidden');
+                        return;
+                    }
+                    previewEl.innerHTML = '<div class="font-bold mb-2" style="color:var(--neon-green)">✅ Đã trích xuất ' + aiImportedPreview.length + ' câu hỏi (môn: ' + subject + '):</div>' +
+                        aiImportedPreview.map(function (q, idx) {
+                            var ansStr = q.type === 'short_answer'
+                                ? ('Đáp án điền: ' + q.ans)
+                                : ('Đáp án đúng: ' + String.fromCharCode(65 + (q.answer || 0)) + ' (' + ((q.options || [])[q.answer || 0] || '') + ')');
+                            return '<div class="p-2 rounded" style="background:rgba(255,255,255,0.03);border:1px solid var(--border-secondary);">' +
+                                '<b>Câu ' + (idx + 1) + ':</b> ' + q.q.replace(/</g, '&lt;') + '<br>' +
+                                '<span style="color:var(--accent-1)">' + ansStr.replace(/</g, '&lt;') + '</span>' +
+                                '</div>';
+                        }).join('');
+                    previewEl.classList.remove('hidden');
+                    document.getElementById('ai-import-save-btn').classList.remove('hidden');
+                    document.getElementById('ai-import-save-btn').textContent = '💾 LƯU ' + aiImportedPreview.length + ' CÂU VÀO DB';
+                } catch (e) {
+                    alert('Lỗi kết nối AI Import: ' + e.message);
+                } finally {
+                    btn.disabled = false;
+                    btn.innerHTML = '✨ PHÂN TÍCH BẰNG GEMINI AI';
+                }
+            };
+
+            window.saveAiImportedQuestions = async function () {
+                if (!aiImportedPreview.length) return;
+                var subject = document.getElementById('ai-import-subject').value.trim() || 'general';
+                var saveBtn = document.getElementById('ai-import-save-btn');
+                saveBtn.disabled = true;
+                saveBtn.textContent = '⏳ ĐANG LƯU...';
+                try {
+                    var res = await fetch('/api/admin/questions/bulk', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': 'Bearer ' + adminToken
+                        },
+                        body: JSON.stringify({ subject: subject, questions: aiImportedPreview })
+                    });
+                    var data = await res.json();
+                    if (!res.ok) { alert(data.detail || 'Lỗi lưu câu hỏi!'); return; }
+                    alert('🎉 ' + data.message);
+                    window.closeAiImportModal();
+                    await loadSubjects();
+                    await loadAdminQuestions();
+                } catch (e) {
+                    alert('Lỗi lưu: ' + e.message);
+                } finally {
+                    saveBtn.disabled = false;
+                }
+            };
+
+            // ============================================================
+            // 19C. PDF-TO-QUIZ DECK GENERATOR, SHARED LINK & COMMUNITY
+            // ============================================================
+            var activeSharedDeck = null;
+            var lastCreatedDeckId = '';
+
+            function updatePdfQuotaBanner() {
+                var el = document.getElementById('pdf-quota-banner');
+                if (!el) return;
+                if (currentPlanInfo && typeof currentPlanInfo.decks_remaining_month === 'number') {
+                    var maxQ = currentPlanInfo.is_pro ? 40 : 15;
+                    el.innerHTML = 'Hạn mức tháng này: <b style="color:var(--accent-1)">Còn ' + currentPlanInfo.decks_remaining_month + '/' + currentPlanInfo.deck_monthly_limit + ' bộ đề</b> (tối đa ' + maxQ + ' câu/bộ, file ≤ 5MB).';
+                }
+            }
+
+            window.openPdfDeckModal = function () {
+                if (!authToken) {
+                    alert('Vui lòng đăng nhập tài khoản để tạo bộ đề từ PDF!');
+                    window.showSection('home');
+                    return;
+                }
+                document.getElementById('pdf-deck-form').classList.remove('hidden');
+                document.getElementById('pdf-deck-success').classList.add('hidden');
+                document.getElementById('pdf-deck-file').value = '';
+                document.getElementById('pdf-deck-text').value = '';
+                document.getElementById('pdf-deck-title').value = '';
+                updatePdfQuotaBanner();
+                document.getElementById('pdf-deck-modal').classList.remove('hidden');
+            };
+
+            window.closePdfDeckModal = function () {
+                document.getElementById('pdf-deck-modal').classList.add('hidden');
+            };
+
+            function readFileAsBase64(file) {
+                return new Promise(function (resolve, reject) {
+                    var reader = new FileReader();
+                    reader.onload = function () { resolve(reader.result || ''); };
+                    reader.onerror = function () { reject(new Error('Không thể đọc file')); };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            window.submitPdfDeck = async function () {
+                var fileInput = document.getElementById('pdf-deck-file');
+                var file = fileInput.files && fileInput.files[0];
+                var rawText = document.getElementById('pdf-deck-text').value.trim();
+                var title = document.getElementById('pdf-deck-title').value.trim();
+                var numQuestions = parseInt(document.getElementById('pdf-deck-count').value || '15', 10);
+                var isPublic = document.getElementById('pdf-deck-public').checked;
+
+                if (!file && rawText.length < 80) {
+                    alert('Vui lòng chọn file PDF/TXT hoặc dán ít nhất 80 ký tự nội dung tài liệu!');
+                    return;
+                }
+                if (file && file.size > 5 * 1024 * 1024) {
+                    alert('File quá lớn! Vui lòng chọn file dưới 5 MB.');
+                    return;
+                }
+
+                var btn = document.getElementById('pdf-deck-submit-btn');
+                btn.disabled = true;
+                btn.innerHTML = '⏳ AI ĐANG ĐỌC TÀI LIỆU & TẠO PHÒNG THI...';
+
+                try {
+                    var fileB64 = '';
+                    var filename = '';
+                    if (file) {
+                        filename = file.name;
+                        fileB64 = await readFileAsBase64(file);
+                    }
+
+                    var res = await fetch('/api/decks/generate', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': 'Bearer ' + authToken
+                        },
+                        body: JSON.stringify({
+                            title: title,
+                            filename: filename,
+                            file_b64: fileB64,
+                            raw_text: rawText,
+                            num_questions: numQuestions,
+                            is_public: isPublic
+                        })
+                    });
+                    var data = await res.json();
+                    if (res.status === 402) {
+                        window.closePdfDeckModal();
+                        window.openProModal(data.detail);
+                        return;
+                    }
+                    if (!res.ok) {
+                        alert(data.detail || 'Không thể tạo bộ đề!');
+                        return;
+                    }
+
+                    updatePlanUI(data);
+                    lastCreatedDeckId = data.deck_id;
+                    var shareUrl = window.location.origin + '/?deck=' + encodeURIComponent(data.deck_id);
+                    document.getElementById('pdf-deck-share-url').value = shareUrl;
+                    document.getElementById('pdf-deck-success-meta').textContent =
+                        data.title + ' • ' + data.question_count + ' câu hỏi' +
+                        (data.cached_from_hash ? ' ⚡ (Khớp cache 0đ API)' : '');
+                    document.getElementById('pdf-deck-form').classList.add('hidden');
+                    document.getElementById('pdf-deck-success').classList.remove('hidden');
+                    liveLog('📄 Tạo bộ đề thành công: ' + data.deck_id, 'ok');
+                    loadDeckLibraries();
+                } catch (e) {
+                    alert('Lỗi kết nối khi tạo bộ đề: ' + e.message);
+                } finally {
+                    btn.disabled = false;
+                    btn.innerHTML = '✨ TẠO PHÒNG THI & LINK CHIA SẺ';
+                }
+            };
+
+            window.copyGeneratedDeckUrl = function () {
+                var val = document.getElementById('pdf-deck-share-url').value;
+                if (!val) return;
+                navigator.clipboard.writeText(val).then(function () {
+                    alert('✅ Đã copy link phòng thi! Gửi ngay vào nhóm Zalo lớp để mọi người cùng thi nhé.');
+                });
+            };
+
+            window.openGeneratedDeckNow = async function (mode) {
+                if (!lastCreatedDeckId) return;
+                window.closePdfDeckModal();
+                await window.openSharedDeckById(lastCreatedDeckId);
+                if (mode === 'quiz') window.launchSharedDeckQuiz();
+                else if (mode === 'practice') window.launchSharedDeckPractice();
+                else if (mode === 'flashcard') window.launchSharedDeckFlashcard();
+            };
+
+            async function loadDeckLibraries() {
+                // 1. Public community decks
+                try {
+                    var pubRes = await fetch('/api/decks/public');
+                    if (pubRes.ok) {
+                        var pubData = await pubRes.json();
+                        renderDeckCards('public-decks-list', pubData.decks || [], false);
+                    }
+                } catch (e) { /* silent */ }
+
+                // 2. My decks (if logged in)
+                var myWrap = document.getElementById('my-decks-wrap');
+                if (authToken && myWrap) {
+                    try {
+                        var myRes = await fetch('/api/decks/my', {
+                            headers: { 'Authorization': 'Bearer ' + authToken }
+                        });
+                        if (myRes.ok) {
+                            var myData = await myRes.json();
+                            var myDecks = myData.decks || [];
+                            if (myDecks.length > 0) {
+                                myWrap.classList.remove('hidden');
+                                renderDeckCards('my-decks-list', myDecks, true);
+                            } else {
+                                myWrap.classList.add('hidden');
+                            }
+                        }
+                    } catch (e) { /* silent */ }
+                } else if (myWrap) {
+                    myWrap.classList.add('hidden');
+                }
+            }
+
+            function renderDeckCards(containerId, decks, allowDelete) {
+                var el = document.getElementById(containerId);
+                if (!el) return;
+                if (!decks.length) {
+                    el.innerHTML = '<div class="text-xs col-span-2" style="color:var(--text-muted)">Chưa có bộ đề nào. Hãy bấm "+ Tạo đề từ PDF" để tạo bộ đề đầu tiên!</div>';
+                    return;
+                }
+                el.innerHTML = decks.map(function (d) {
+                    var safeTitle = (d.title || 'Bộ đề').replace(/</g, '&lt;');
+                    var safeOwner = (d.owner_name || 'Sinh viên').replace(/</g, '&lt;');
+                    var delBtn = allowDelete
+                        ? '<button onclick="event.stopPropagation();deleteMyDeck(\'' + d.deck_id + '\')" class="text-[11px] px-2 py-0.5 rounded" style="color:var(--neon-red);border:1px solid rgba(255,51,51,0.4);background:transparent;cursor:pointer;">Xóa</button>'
+                        : '';
+                    return '<div onclick="openSharedDeckById(\'' + d.deck_id + '\')" class="p-3 rounded-xl cursor-pointer transition-all hover:scale-[1.01]" ' +
+                        'style="background:rgba(255,255,255,0.03);border:1px solid var(--border-secondary);">' +
+                        '<div class="flex items-start justify-between gap-2 mb-1">' +
+                        '<div class="font-bold text-xs md:text-sm" style="color:var(--text-primary)">📄 ' + safeTitle + '</div>' +
+                        delBtn +
+                        '</div>' +
+                        '<div class="text-[11px] mono-font flex items-center justify-between" style="color:var(--text-muted)">' +
+                        '<span>' + (d.question_count || 0) + ' câu • ' + (d.plays || 0) + ' lượt thi</span>' +
+                        '<span>by ' + safeOwner + '</span>' +
+                        '</div>' +
+                        '</div>';
+                }).join('');
+            }
+
+            window.deleteMyDeck = async function (deckId) {
+                if (!confirm('Xóa bộ đề này khỏi hệ thống?')) return;
+                try {
+                    var res = await fetch('/api/decks/' + encodeURIComponent(deckId), {
+                        method: 'DELETE',
+                        headers: { 'Authorization': 'Bearer ' + authToken }
+                    });
+                    if (res.ok) {
+                        liveLog('🗑️ Đã xóa bộ đề ' + deckId, 'ok');
+                        loadDeckLibraries();
+                    }
+                } catch (e) { /* silent */ }
+            };
+
+            window.openSharedDeckById = async function (deckId) {
+                try {
+                    var res = await fetch('/api/decks/' + encodeURIComponent(deckId));
+                    if (!res.ok) {
+                        var err = await res.json();
+                        alert(err.detail || 'Không tìm thấy bộ đề!');
+                        return;
+                    }
+                    activeSharedDeck = await res.json();
+                    document.getElementById('shared-deck-title').textContent = activeSharedDeck.title;
+                    document.getElementById('shared-deck-meta').textContent =
+                        activeSharedDeck.question_count + ' câu hỏi • Tạo bởi: ' + activeSharedDeck.owner_name +
+                        ' • ' + activeSharedDeck.plays + ' lượt thi • Mã: ' + activeSharedDeck.deck_id;
+                    var banner = document.getElementById('shared-deck-banner');
+                    banner.classList.remove('hidden');
+                    banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    window.showSection('home');
+                } catch (e) {
+                    alert('Lỗi tải bộ đề: ' + e.message);
+                }
+            };
+
+            window.closeSharedDeckBanner = function () {
+                document.getElementById('shared-deck-banner').classList.add('hidden');
+            };
+
+            window.copySharedDeckLink = function () {
+                if (!activeSharedDeck) return;
+                var url = window.location.origin + '/?deck=' + encodeURIComponent(activeSharedDeck.deck_id);
+                navigator.clipboard.writeText(url).then(function () {
+                    alert('✅ Đã copy link: ' + url + '\nGửi vào nhóm lớp để mọi người cùng thi nhé!');
+                });
+            };
+
+            window.launchSharedDeckQuiz = function () {
+                if (!activeSharedDeck || !activeSharedDeck.questions.length) return;
+                state.activeDeckId = activeSharedDeck.deck_id;
+                state.currentSubject = 'deck:' + activeSharedDeck.title;
+                state.studentName = authName || 'Khách';
+                state.studentId = authMsv || 'GUEST';
+                state.activeQs = activeSharedDeck.questions.slice();
+                state.ans = new Array(state.activeQs.length).fill(-1);
+                state.cur = 0;
+                state.testing = true;
+                state.tabOuts = 0; state.copies = 0; state.pastes = 0;
+                state.rClicks = 0; state.mouseLeaves = 0; state.devTools = 0; state.fastAnswers = 0;
+                state.threat = 0;
+                state.startTime = Date.now();
+                state.qStartTime = Date.now();
+                window.showSection('quiz');
+                if (typeof renderQuestion === 'function') renderQuestion();
+                if (typeof startTimer === 'function') startTimer();
+            };
+
+            window.launchSharedDeckPractice = async function () {
+                if (!activeSharedDeck || !activeSharedDeck.questions.length) return;
+                try {
+                    var ansRes = await fetch('/api/decks/' + encodeURIComponent(activeSharedDeck.deck_id) + '/answers', { method: 'POST' });
+                    var ansMap = await ansRes.json();
+                    pracState.qs = activeSharedDeck.questions.map(function (q) {
+                        return Object.assign({}, q, { ansIdx: ansMap[q.q_id] !== undefined ? ansMap[q.q_id] : 0 });
+                    });
+                    pracState.cur = 0; pracState.correct = 0; pracState.wrong = 0;
+                    pracState.streak = 0; pracState.answered = false; pracState.lastChoice = -1;
+                    pracState.history = []; pracState.subject = activeSharedDeck.title;
+                    window.showSection('practice');
+                    document.getElementById('prac-setup').classList.add('hidden');
+                    document.getElementById('prac-summary').classList.add('hidden');
+                    document.getElementById('prac-active').classList.remove('hidden');
+                    if (typeof renderPracticeQ === 'function') renderPracticeQ();
+                } catch (e) {
+                    alert('Lỗi tải đáp án luyện tập: ' + e.message);
+                }
+            };
+
+            window.launchSharedDeckFlashcard = async function () {
+                if (!activeSharedDeck || !activeSharedDeck.questions.length) return;
+                try {
+                    var ansRes = await fetch('/api/decks/' + encodeURIComponent(activeSharedDeck.deck_id) + '/answers', { method: 'POST' });
+                    var ansMap = await ansRes.json();
+                    fcState.cards = activeSharedDeck.questions.map(function (q) {
+                        var idx = ansMap[q.q_id] !== undefined ? ansMap[q.q_id] : 0;
+                        return {
+                            q_id: q.q_id,
+                            q: q.q,
+                            options: q.options || [],
+                            ansIdx: idx,
+                            answerText: (q.options || [])[idx] || ''
+                        };
+                    });
+                    fcState.idx = 0; fcState.flipped = false; fcState.known = new Set();
+                    window.showSection('flashcard');
+                    document.getElementById('fc-setup').classList.add('hidden');
+                    document.getElementById('fc-active').classList.remove('hidden');
+                    if (typeof renderFlashcard === 'function') renderFlashcard();
+                } catch (e) {
+                    alert('Lỗi tải flashcard: ' + e.message);
+                }
             };
 
             // ============================================================
@@ -4370,7 +5298,16 @@
                 // Auto-login if token exists
                 await autoLogin();
 
-                liveLog('System initialized — UET NET MASTER v4.0', 'ok');
+                // Load PDF community & user decks
+                await loadDeckLibraries();
+
+                // Auto-open shared deck if ?deck=dk_xxxx is in URL
+                var sharedDeckParam = new URLSearchParams(window.location.search).get('deck');
+                if (sharedDeckParam) {
+                    await window.openSharedDeckById(sharedDeckParam);
+                }
+
+                liveLog('System initialized — ONTHIPRO v4.0', 'ok');
             };
 
         })();
