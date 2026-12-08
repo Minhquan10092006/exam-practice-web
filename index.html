@@ -17,29 +17,57 @@
            SECTION 1: CSS CUSTOM PROPERTIES & THEME ENGINE
            ================================================================ */
         :root {
-            /* === MODERN SAAS DARK THEME (Default) === */
+            /* === EDUQUIZ-INSPIRED CLEAN LIGHT THEME (Default) === */
+            --bg-primary: #f5f7fb;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --bg-card-hover: #eff6ff;
+            --bg-nav: rgba(255, 255, 255, 0.94);
+            --border-primary: #e2e8f0;
+            --border-secondary: #eef2f6;
+            --border-accent: rgba(37, 99, 235, 0.35);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --neon-blue: #2563eb;
+            --neon-pink: #7c3aed;
+            --neon-green: #059669;
+            --neon-red: #dc2626;
+            --neon-yellow: #d97706;
+            --neon-orange: #ea580c;
+            --accent-1: #2563eb;
+            --accent-2: #7c3aed;
+            --accent-3: #059669;
+            --glass-bg: #ffffff;
+            --glass-border: #e2e8f0;
+            --glass-shadow: rgba(15, 23, 42, 0.06);
+            --scrollbar-color: #cbd5e1;
+            --matrix-color: #2563eb;
+            --scanline-opacity: 0;
+            --gradient-1: linear-gradient(135deg, #2563eb, #4f46e5);
+            --gradient-2: linear-gradient(90deg, #2563eb, #7c3aed);
+            --gradient-border: linear-gradient(135deg, rgba(37, 99, 235, 0.35), rgba(124, 58, 237, 0.35));
+            --particle-color: rgba(37, 99, 235, 0.12);
+        }
+
+        /* === MODERN SAAS DARK THEME === */
+        [data-theme="dark"] {
             --bg-primary: #09090b;
             --bg-secondary: #111115;
-            --bg-card: rgba(24, 24, 27, 0.8);
-            --bg-card-hover: rgba(99, 102, 241, 0.08);
-            --bg-nav: rgba(9, 9, 11, 0.82);
-            --border-primary: rgba(255, 255, 255, 0.09);
+            --bg-card: rgba(24, 24, 27, 0.85);
+            --bg-card-hover: rgba(99, 102, 241, 0.1);
+            --bg-nav: rgba(9, 9, 11, 0.88);
+            --border-primary: rgba(255, 255, 255, 0.1);
             --border-secondary: rgba(255, 255, 255, 0.06);
             --border-accent: rgba(99, 102, 241, 0.45);
             --text-primary: #fafafa;
             --text-secondary: #a1a1aa;
             --text-muted: #71717a;
-            --neon-blue: #38bdf8;
-            --neon-pink: #a855f7;
-            --neon-green: #10b981;
-            --neon-red: #ef4444;
-            --neon-yellow: #f59e0b;
-            --neon-orange: #f97316;
             --accent-1: #6366f1;
             --accent-2: #a855f7;
             --accent-3: #10b981;
-            --glass-bg: rgba(24, 24, 27, 0.72);
-            --glass-border: rgba(255, 255, 255, 0.09);
+            --glass-bg: rgba(24, 24, 27, 0.8);
+            --glass-border: rgba(255, 255, 255, 0.1);
             --glass-shadow: rgba(0, 0, 0, 0.45);
             --scrollbar-color: rgba(255, 255, 255, 0.2);
             --matrix-color: #6366f1;
@@ -48,50 +76,22 @@
             --gradient-2: linear-gradient(90deg, #6366f1, #38bdf8);
             --gradient-border: linear-gradient(135deg, rgba(99, 102, 241, 0.45), rgba(168, 85, 247, 0.35));
             --particle-color: rgba(99, 102, 241, 0.2);
-        }
-
-        /* === CLEAN LIGHT THEME === */
-        [data-theme="light"] {
-            --bg-primary: #f8fafc;
-            --bg-secondary: #ffffff;
-            --bg-card: #ffffff;
-            --bg-card-hover: rgba(79, 70, 229, 0.05);
-            --bg-nav: rgba(255, 255, 255, 0.88);
-            --border-primary: rgba(15, 23, 42, 0.1);
-            --border-secondary: rgba(15, 23, 42, 0.06);
-            --border-accent: rgba(79, 70, 229, 0.4);
-            --text-primary: #0f172a;
-            --text-secondary: #475569;
-            --text-muted: #64748b;
-            --accent-1: #4f46e5;
-            --accent-2: #7c3aed;
-            --accent-3: #059669;
-            --glass-bg: #ffffff;
-            --glass-border: rgba(15, 23, 42, 0.09);
-            --glass-shadow: rgba(15, 23, 42, 0.06);
-            --scrollbar-color: rgba(15, 23, 42, 0.2);
-            --matrix-color: #4f46e5;
-            --scanline-opacity: 0;
-            --gradient-1: linear-gradient(135deg, #4f46e5, #7c3aed);
-            --gradient-2: linear-gradient(90deg, #4f46e5, #0ea5e9);
-            --gradient-border: linear-gradient(135deg, rgba(79, 70, 229, 0.35), rgba(124, 58, 237, 0.35));
-            --particle-color: rgba(79, 70, 229, 0.15);
-            --neon-blue: #0284c7;
-            --neon-pink: #7c3aed;
-            --neon-green: #059669;
-            --neon-red: #dc2626;
-            --neon-yellow: #d97706;
+            --neon-blue: #38bdf8;
+            --neon-pink: #a855f7;
+            --neon-green: #10b981;
+            --neon-red: #ef4444;
+            --neon-yellow: #f59e0b;
         }
 
         /* === MIDNIGHT OCEAN THEME === */
         [data-theme="midnight"] {
             --bg-primary: #0b1120;
             --bg-secondary: #0f172a;
-            --bg-card: rgba(15, 23, 42, 0.85);
+            --bg-card: rgba(15, 23, 42, 0.88);
             --bg-card-hover: rgba(56, 189, 248, 0.08);
-            --bg-nav: rgba(11, 17, 32, 0.88);
-            --border-primary: rgba(148, 163, 184, 0.14);
-            --border-secondary: rgba(148, 163, 184, 0.08);
+            --bg-nav: rgba(11, 17, 32, 0.9);
+            --border-primary: rgba(148, 163, 184, 0.16);
+            --border-secondary: rgba(148, 163, 184, 0.09);
             --border-accent: rgba(56, 189, 248, 0.45);
             --text-primary: #f8fafc;
             --text-secondary: #94a3b8;
@@ -99,8 +99,8 @@
             --accent-1: #38bdf8;
             --accent-2: #818cf8;
             --accent-3: #34d399;
-            --glass-bg: rgba(15, 23, 42, 0.78);
-            --glass-border: rgba(148, 163, 184, 0.14);
+            --glass-bg: rgba(15, 23, 42, 0.85);
+            --glass-border: rgba(148, 163, 184, 0.16);
             --glass-shadow: rgba(0, 0, 0, 0.4);
             --scrollbar-color: rgba(148, 163, 184, 0.25);
             --matrix-color: #38bdf8;
@@ -176,16 +176,40 @@
             position: fixed;
             inset: 0;
             background:
-                radial-gradient(ellipse 80% 50% at 50% -15%, rgba(99, 102, 241, 0.16), transparent 65%),
-                radial-gradient(ellipse 50% 40% at 85% 10%, rgba(168, 85, 247, 0.1), transparent 60%);
+                radial-gradient(ellipse 80% 45% at 50% -10%, rgba(37, 99, 235, 0.09), transparent 65%),
+                radial-gradient(ellipse 50% 35% at 85% 5%, rgba(124, 58, 237, 0.06), transparent 60%);
             pointer-events: none;
             z-index: -1;
         }
 
-        [data-theme="light"] body::before {
+        [data-theme="dark"] body::before,
+        [data-theme="midnight"] body::before {
             background:
-                radial-gradient(ellipse 80% 50% at 50% -15%, rgba(79, 70, 229, 0.08), transparent 65%),
-                radial-gradient(ellipse 50% 40% at 85% 10%, rgba(124, 58, 237, 0.06), transparent 60%);
+                radial-gradient(ellipse 80% 50% at 50% -15%, rgba(99, 102, 241, 0.15), transparent 65%),
+                radial-gradient(ellipse 50% 40% at 85% 10%, rgba(168, 85, 247, 0.09), transparent 60%);
+        }
+
+        /* Fix modal & autofill contrast in Clean Light default mode */
+        .admin-modal {
+            background: var(--bg-secondary) !important;
+            color: var(--text-primary) !important;
+            border: 1px solid var(--border-primary) !important;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18) !important;
+        }
+
+        .edu-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-primary);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 2px 8px var(--glass-shadow);
+            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .edu-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-1);
+            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.1);
         }
 
         .cyber-font {
@@ -352,8 +376,9 @@
         .cyber-input:-webkit-autofill:hover,
         .cyber-input:-webkit-autofill:focus,
         .cyber-input:-webkit-autofill:active {
-            -webkit-box-shadow: 0 0 0 1000px #000 inset, 0 0 15px var(--glass-shadow) !important;
-            box-shadow: 0 0 0 1000px #000 inset, 0 0 15px var(--glass-shadow) !important;
+            -webkit-box-shadow: 0 0 0 1000px var(--bg-secondary) inset !important;
+            box-shadow: 0 0 0 1000px var(--bg-secondary) inset !important;
+            -webkit-text-fill-color: var(--text-primary) !important;
             -webkit-text-fill-color: #fff !important;
             border-color: var(--border-accent) !important;
             transition: background-color 9999s ease-in-out 0s;
@@ -1488,9 +1513,13 @@
                     style="background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;cursor:pointer;border:none;box-shadow:0 4px 12px rgba(245,158,11,0.28);">
                     👑 PRO
                 </button>
+                <button id="nav-auth-btn" onclick="openAuthModal()" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all"
+                    style="background:var(--gradient-1);color:#fff;cursor:pointer;border:none;">
+                    Đăng nhập
+                </button>
                 <button id="theme-btn" class="theme-toggle" onclick="cycleTheme()">
-                    <span id="theme-icon">🌙</span>
-                    <span id="theme-label" class="hidden md:inline">Dark</span>
+                    <span id="theme-icon">☀️</span>
+                    <span id="theme-label" class="hidden md:inline">Sáng</span>
                 </button>
             </div>
         </div>
@@ -1524,113 +1553,99 @@
              HOME SECTION
              ============================================================ -->
         <section id="section-home" class="app-section section-visible text-center">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium mb-5"
-                style="background:rgba(99,102,241,0.12);color:var(--accent-1);border:1px solid var(--border-accent);">
-                ✨ Nền tảng ôn thi & tạo đề trắc nghiệm từ PDF
-            </div>
-            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4 leading-tight"
-                style="color:var(--text-primary)">
-                Ôn thi thông minh,
-                <span style="background:var(--gradient-2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">bứt phá điểm A</span>
-            </h1>
-            <p class="text-sm md:text-base max-w-2xl mx-auto mb-9" style="color:var(--text-secondary)">
-                Tải lên đề cương PDF thành phòng thi thử trong 10 giây, gửi link cho cả lớp cùng làm và tự động gom câu sai để ôn lặp lại.
-            </p>
+            <!-- EDUQUIZ-STYLE CLEAN HERO + SEARCH -->
+            <div class="max-w-3xl mx-auto pt-2 pb-8">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-4"
+                    style="background:rgba(37,99,235,0.1);color:var(--accent-1);border:1px solid var(--border-accent);">
+                    🎓 Nền tảng ôn thi đại học & tạo đề từ PDF bằng AI
+                </div>
+                <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4 leading-tight"
+                    style="color:var(--text-primary)">
+                    Ôn thi trắc nghiệm thông minh,
+                    <span style="background:var(--gradient-2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">đạt điểm A dễ dàng</span>
+                </h1>
+                <p class="text-sm md:text-base max-w-2xl mx-auto mb-6" style="color:var(--text-secondary)">
+                    Tìm kiếm bộ đề học phần, tải lên tài liệu PDF thành phòng thi thử trong 10 giây và gửi link cho cả lớp cùng ôn.
+                </p>
 
-            <!-- AUTH CARD: Login / Signup -->
-            <div id="auth-card" class="max-w-md mx-auto mb-10 glass-card text-left">
-                <!-- Auth Tabs -->
-                <div class="flex mb-6" style="border-bottom:1px solid var(--border-primary)">
-                    <button id="tab-login" onclick="switchAuthTab('login')"
-                        class="flex-1 py-2.5 text-sm font-semibold transition-all"
-                        style="color:var(--accent-1);border-bottom:2px solid var(--accent-1)">
-                        Đăng nhập
-                    </button>
-                    <button id="tab-signup" onclick="switchAuthTab('signup')"
-                        class="flex-1 py-2.5 text-sm font-semibold transition-all"
-                        style="color:var(--text-muted);border-bottom:2px solid transparent">
-                        Tạo tài khoản
+                <!-- Search Bar (EduQuiz style) -->
+                <div class="max-w-xl mx-auto mb-6 flex items-center gap-2 p-2 rounded-2xl"
+                    style="background:var(--bg-secondary);border:1px solid var(--border-primary);box-shadow:0 8px 24px var(--glass-shadow);">
+                    <span class="pl-3 text-base">🔍</span>
+                    <input type="text" id="home-deck-search" oninput="filterHomeDecks()"
+                        placeholder="Tìm tên môn học, bộ đề PDF hoặc tác giả..."
+                        class="flex-1 bg-transparent outline-none text-sm py-2" style="color:var(--text-primary)">
+                    <button onclick="openPdfDeckModal()" class="btn-primary px-4 py-2 text-xs font-bold rounded-xl" style="white-space:nowrap;">
+                        📄 Tạo đề PDF
                     </button>
                 </div>
 
-                <!-- Login Form -->
-                <div id="form-login" class="space-y-4">
-                    <div>
-                        <label class="block text-xs font-medium mb-1.5"
-                            style="color:var(--text-secondary)">Mã sinh viên / Tên đăng nhập</label>
-                        <input type="text" id="login-msv" placeholder="Nhập mã sinh viên..." class="cyber-input"
-                            oninput="this.value=this.value.replace(/[^0-9a-zA-Z_]/g,'').slice(0,20)">
+                <!-- 3 Feature Highlights -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-left max-w-3xl mx-auto">
+                    <div onclick="openPdfDeckModal()" class="edu-card cursor-pointer flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0"
+                            style="background:rgba(37,99,235,0.1);color:var(--accent-1);">📄</div>
+                        <div>
+                            <div class="text-xs font-bold mb-0.5" style="color:var(--text-primary)">PDF → Phòng thi AI</div>
+                            <div class="text-[11px]" style="color:var(--text-secondary)">Up đề cương PDF, tự tạo đề + link chia sẻ cho lớp.</div>
+                        </div>
                     </div>
-                    <div>
-                        <label class="block text-xs font-medium mb-1.5"
-                            style="color:var(--text-secondary)">Mật khẩu</label>
-                        <input type="password" id="login-password" placeholder="Nhập mật khẩu..." class="cyber-input">
+                    <div onclick="showSection('practice')" class="edu-card cursor-pointer flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0"
+                            style="background:rgba(124,58,237,0.1);color:var(--accent-2);">⚡</div>
+                        <div>
+                            <div class="text-xs font-bold mb-0.5" style="color:var(--text-primary)">Luyện thi & Chấm ngay</div>
+                            <div class="text-[11px]" style="color:var(--text-secondary)">Thi thử bấm giờ hoặc luyện tập hiện đáp án tức thì.</div>
+                        </div>
                     </div>
-                    <div id="login-error" class="text-xs font-semibold hidden" style="color:var(--neon-red)"></div>
-                    <button id="login-btn" onclick="doLogin()"
-                        class="w-full py-3.5 btn-primary text-sm font-bold rounded-xl">
-                        Đăng nhập
-                    </button>
-                </div>
-
-                <!-- Signup Form (hidden by default) -->
-                <div id="form-signup" class="space-y-4 hidden">
-                    <div>
-                        <label class="block text-xs font-medium mb-1.5"
-                            style="color:var(--text-secondary)">Họ và tên</label>
-                        <input type="text" id="signup-name" placeholder="Nguyễn Văn A..." class="cyber-input">
+                    <div onclick="showSection('flashcard')" class="edu-card cursor-pointer flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0"
+                            style="background:rgba(5,150,105,0.1);color:var(--accent-3);">🔁</div>
+                        <div>
+                            <div class="text-xs font-bold mb-0.5" style="color:var(--text-primary)">Luyện lại câu sai</div>
+                            <div class="text-[11px]" style="color:var(--text-secondary)">Tự gom câu hay nhầm sang Flashcard Spaced Repetition.</div>
+                        </div>
                     </div>
-                    <div>
-                        <label class="block text-xs font-medium mb-1.5"
-                            style="color:var(--text-secondary)">Mã sinh viên / Tên đăng nhập</label>
-                        <input type="text" id="signup-msv" placeholder="VD: 24021234..." class="cyber-input"
-                            oninput="this.value=this.value.replace(/[^0-9a-zA-Z_]/g,'').slice(0,20)">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium mb-1.5"
-                            style="color:var(--text-secondary)">Mật khẩu (tối thiểu 6 ký tự)</label>
-                        <input type="password" id="signup-password" placeholder="Nhập mật khẩu..." class="cyber-input">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium mb-1.5"
-                            style="color:var(--text-secondary)">Xác nhận mật khẩu</label>
-                        <input type="password" id="signup-confirm" placeholder="Nhập lại mật khẩu..."
-                            class="cyber-input">
-                    </div>
-                    <div id="signup-error" class="text-xs font-semibold hidden" style="color:var(--neon-red)"></div>
-                    <button id="signup-btn" onclick="doSignup()"
-                        class="w-full py-3.5 btn-primary text-sm font-bold rounded-xl">
-                        Đăng ký miễn phí
-                    </button>
                 </div>
             </div>
 
-            <!-- LOGGED IN: Subject selector + START (hidden until auth) -->
-            <div id="logged-in-area" class="hidden">
-                <div class="max-w-sm mx-auto mb-6 glass-card text-center">
-                    <div class="flex items-center justify-center gap-3 mb-5">
-                        <div class="w-10 h-10 rounded-full flex items-center justify-center text-lg font-bold cyber-font"
-                            style="background:var(--accent-1);color:#000" id="user-avatar">?</div>
-                        <div class="text-left">
-                            <div class="text-sm font-bold" id="user-display-name">—</div>
+            <!-- LOGGED IN USER BAR (compact, clean) -->
+            <div id="logged-in-area" class="hidden max-w-3xl mx-auto mb-6">
+                <div class="edu-card flex flex-wrap items-center justify-between gap-4 text-left">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center text-base font-bold text-white"
+                            style="background:var(--gradient-1);" id="user-avatar">?</div>
+                        <div>
+                            <div class="text-sm font-bold" style="color:var(--text-primary)" id="user-display-name">—</div>
                             <div class="text-xs mono-font" style="color:var(--text-muted)" id="user-display-msv">—</div>
                         </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5 flex-1 justify-end">
+                        <select id="subject-choice" class="cyber-input text-xs" style="max-width:220px;padding:9px 12px;"></select>
+                        <button id="start-btn" onclick="prepareTest()"
+                            class="btn-primary px-5 py-2.5 text-xs font-bold rounded-xl">
+                            ⚡ Vào thi thử
+                        </button>
                         <button onclick="doLogout()"
-                            class="ml-auto text-xs px-3 py-1.5 rounded-lg cyber-font font-bold transition"
-                            style="border:1px solid var(--neon-red);color:var(--neon-red);background:transparent">
-                            Logout
+                            class="text-xs px-3 py-2 rounded-xl font-semibold transition"
+                            style="border:1px solid var(--border-primary);color:var(--text-secondary);background:transparent;cursor:pointer;">
+                            Đăng xuất
                         </button>
                     </div>
-                    <div>
-                        <label class="block text-[10px] cyber-font mb-2 uppercase tracking-widest"
-                            style="color:var(--accent-1)">🎯 Mission: Select Subject</label>
-                        <select id="subject-choice" class="cyber-input"></select>
-                    </div>
                 </div>
-                <button id="start-btn" onclick="prepareTest()"
-                    class="px-12 py-5 btn-cyber cyber-font text-xl md:text-2xl font-bold rounded-lg">
-                    THIẾT LẬP KẾT NỐI (START)
-                </button>
+            </div>
+
+            <!-- EDUQUIZ-STYLE SUBJECT BANK CARDS (Visible to everyone immediately!) -->
+            <div class="max-w-3xl mx-auto mb-8 text-left">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-base md:text-lg font-extrabold" style="color:var(--text-primary)">
+                        📚 Ngân hàng đề học phần
+                    </h2>
+                    <span class="text-xs" style="color:var(--text-muted)">Chọn môn để bắt đầu ôn tập</span>
+                </div>
+                <div id="home-subjects-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                    <div class="text-xs" style="color:var(--text-muted)">Đang tải danh sách môn học...</div>
+                </div>
             </div>
 
             <!-- Shared Deck Banner (shown when opening ?deck=dk_xxxx or picking a PDF deck) -->
@@ -2423,6 +2438,73 @@
     </div>
 
     <!-- ================================================================
+         AUTH MODAL (LOGIN / SIGNUP — EduQuiz Clean Modal)
+         ================================================================ -->
+    <div id="auth-modal" class="admin-modal-overlay hidden">
+        <div class="admin-modal" style="max-width:440px;">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold" style="color:var(--text-primary)">👋 Chào mừng đến ONTHIPRO</h3>
+                <button onclick="closeAuthModal()" class="text-2xl"
+                    style="color:var(--text-muted);cursor:pointer;background:none;border:none;">✕</button>
+            </div>
+            <div id="auth-card" class="text-left">
+                <div class="flex mb-5" style="border-bottom:1px solid var(--border-primary)">
+                    <button id="tab-login" onclick="switchAuthTab('login')"
+                        class="flex-1 py-2.5 text-sm font-semibold transition-all"
+                        style="color:var(--accent-1);border-bottom:2px solid var(--accent-1);background:none;border-top:none;border-left:none;border-right:none;cursor:pointer;">
+                        Đăng nhập
+                    </button>
+                    <button id="tab-signup" onclick="switchAuthTab('signup')"
+                        class="flex-1 py-2.5 text-sm font-semibold transition-all"
+                        style="color:var(--text-muted);border-bottom:2px solid transparent;background:none;border-top:none;border-left:none;border-right:none;cursor:pointer;">
+                        Tạo tài khoản
+                    </button>
+                </div>
+
+                <div id="form-login" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium mb-1.5" style="color:var(--text-secondary)">Mã sinh viên / Tên đăng nhập</label>
+                        <input type="text" id="login-msv" placeholder="Nhập mã sinh viên..." class="cyber-input"
+                            oninput="this.value=this.value.replace(/[^0-9a-zA-Z_]/g,'').slice(0,20)">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium mb-1.5" style="color:var(--text-secondary)">Mật khẩu</label>
+                        <input type="password" id="login-password" placeholder="Nhập mật khẩu..." class="cyber-input">
+                    </div>
+                    <div id="login-error" class="text-xs font-semibold hidden" style="color:var(--neon-red)"></div>
+                    <button id="login-btn" onclick="doLogin()" class="w-full py-3 btn-primary text-sm font-bold rounded-xl">
+                        Đăng nhập
+                    </button>
+                </div>
+
+                <div id="form-signup" class="space-y-4 hidden">
+                    <div>
+                        <label class="block text-xs font-medium mb-1.5" style="color:var(--text-secondary)">Họ và tên</label>
+                        <input type="text" id="signup-name" placeholder="Nguyễn Văn A..." class="cyber-input">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium mb-1.5" style="color:var(--text-secondary)">Mã sinh viên / Tên đăng nhập</label>
+                        <input type="text" id="signup-msv" placeholder="VD: 24021234..." class="cyber-input"
+                            oninput="this.value=this.value.replace(/[^0-9a-zA-Z_]/g,'').slice(0,20)">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium mb-1.5" style="color:var(--text-secondary)">Mật khẩu (tối thiểu 6 ký tự)</label>
+                        <input type="password" id="signup-password" placeholder="Nhập mật khẩu..." class="cyber-input">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium mb-1.5" style="color:var(--text-secondary)">Xác nhận mật khẩu</label>
+                        <input type="password" id="signup-confirm" placeholder="Nhập lại mật khẩu..." class="cyber-input">
+                    </div>
+                    <div id="signup-error" class="text-xs font-semibold hidden" style="color:var(--neon-red)"></div>
+                    <button id="signup-btn" onclick="doSignup()" class="w-full py-3 btn-primary text-sm font-bold rounded-xl">
+                        Đăng ký miễn phí
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================
          PDF TO QUIZ DECK MODAL (USER)
          ================================================================ -->
     <div id="pdf-deck-modal" class="admin-modal-overlay hidden">
@@ -2530,11 +2612,11 @@
             // 2. THEME ENGINE
             // ============================================================
             const themes = [
-                { id: 'dark', label: 'Dark', icon: '🌙', attr: null },
-                { id: 'light', label: 'Light', icon: '☀️', attr: 'light' },
+                { id: 'light', label: 'Sáng', icon: '☀️', attr: null },
+                { id: 'dark', label: 'Tối', icon: '🌙', attr: 'dark' },
                 { id: 'midnight', label: 'Ocean', icon: '🌊', attr: 'midnight' }
             ];
-            let currentThemeIdx = parseInt(localStorage.getItem('uet_theme_idx') || '0');
+            let currentThemeIdx = parseInt(localStorage.getItem('onthipro_theme_idx') || '0');
 
             function applyTheme(idx) {
                 currentThemeIdx = idx % themes.length;
@@ -2548,7 +2630,7 @@
                 const labelEl = document.getElementById('theme-label');
                 if (iconEl) iconEl.textContent = theme.icon;
                 if (labelEl) labelEl.textContent = theme.label;
-                localStorage.setItem('uet_theme_idx', currentThemeIdx);
+                localStorage.setItem('onthipro_theme_idx', currentThemeIdx);
             }
 
             window.cycleTheme = function () {
@@ -2761,6 +2843,7 @@
                     const res = await fetch('/api/subjects');
                     const subjects = await res.json();
                     state.subjects = subjects;
+                    renderHomeSubjectCards(subjects);
                     populateSubjectSelects(subjects);
                 } catch (e) {
                     console.warn('Could not load subjects, using defaults');
@@ -2946,19 +3029,85 @@
                 }
             };
 
+            window.openAuthModal = function () {
+                document.getElementById('auth-modal').classList.remove('hidden');
+            };
+
+            window.closeAuthModal = function () {
+                document.getElementById('auth-modal').classList.add('hidden');
+            };
+
+            function renderHomeSubjectCards(subjects) {
+                var grid = document.getElementById('home-subjects-grid');
+                if (!grid) return;
+                var list = subjects || state.subjects || [];
+                var q = (document.getElementById('home-deck-search') ? document.getElementById('home-deck-search').value : '').trim().toLowerCase();
+                var labelMap = {
+                    network: 'Mạng máy tính',
+                    software_engineering: 'Công nghệ phần mềm',
+                    database: 'Cơ sở dữ liệu',
+                    operating_system: 'Hệ điều hành',
+                    general: 'Kiến thức tổng hợp'
+                };
+                var filtered = list.filter(function (s) {
+                    var label = (labelMap[s] || s).toLowerCase();
+                    return !q || label.includes(q) || s.toLowerCase().includes(q);
+                });
+                if (!filtered.length) {
+                    grid.innerHTML = '<div class="text-xs col-span-3" style="color:var(--text-muted)">Không tìm thấy môn học phù hợp.</div>';
+                    return;
+                }
+                grid.innerHTML = filtered.map(function (s) {
+                    var title = (labelMap[s] || s).replace(/</g, '&lt;');
+                    return '<div onclick="startSubjectFromCard(\'' + s + '\')" class="edu-card cursor-pointer flex flex-col justify-between gap-3">' +
+                        '<div>' +
+                        '<div class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full mb-2" style="background:rgba(37,99,235,0.1);color:var(--accent-1);">HỌC PHẦN</div>' +
+                        '<div class="font-bold text-sm" style="color:var(--text-primary)">📘 ' + title + '</div>' +
+                        '<div class="text-[11px] mt-1" style="color:var(--text-secondary)">Thi thử • Luyện tập • Flashcard câu sai</div>' +
+                        '</div>' +
+                        '<div class="text-xs font-semibold flex items-center justify-between pt-2" style="border-top:1px solid var(--border-secondary);color:var(--accent-1);">' +
+                        '<span>Vào ôn ngay</span><span>→</span>' +
+                        '</div>' +
+                        '</div>';
+                }).join('');
+            }
+
+            window.startSubjectFromCard = function (subjectId) {
+                var sel = document.getElementById('subject-choice');
+                if (sel) sel.value = subjectId;
+                if (!authToken) {
+                    window.openAuthModal();
+                    return;
+                }
+                window.prepareTest();
+            };
+
+            window.filterHomeDecks = function () {
+                renderHomeSubjectCards(state.subjects || []);
+                var q = (document.getElementById('home-deck-search').value || '').trim().toLowerCase();
+                var cards = document.querySelectorAll('#public-decks-list > div, #my-decks-list > div');
+                cards.forEach(function (c) {
+                    var txt = (c.textContent || '').toLowerCase();
+                    c.style.display = (!q || txt.includes(q)) ? '' : 'none';
+                });
+            };
+
             window.doLogout = function () {
                 authToken = ''; authMsv = ''; authName = '';
                 localStorage.removeItem('uet_auth_token');
                 localStorage.removeItem('uet_auth_msv');
                 localStorage.removeItem('uet_auth_name');
                 state.studentId = ''; state.studentName = '';
-                document.getElementById('auth-card').classList.remove('hidden');
                 document.getElementById('logged-in-area').classList.add('hidden');
+                var navAuthBtn = document.getElementById('nav-auth-btn');
+                if (navAuthBtn) navAuthBtn.classList.remove('hidden');
                 liveLog('🔒 Đã đăng xuất', 'ok');
             };
 
             function showLoggedInState() {
-                document.getElementById('auth-card').classList.add('hidden');
+                window.closeAuthModal();
+                var navAuthBtn = document.getElementById('nav-auth-btn');
+                if (navAuthBtn) navAuthBtn.classList.add('hidden');
                 document.getElementById('logged-in-area').classList.remove('hidden');
                 document.getElementById('user-display-name').textContent = authName;
                 document.getElementById('user-display-msv').textContent = authMsv;
@@ -4981,8 +5130,7 @@
 
             window.openPdfDeckModal = function () {
                 if (!authToken) {
-                    alert('Vui lòng đăng nhập tài khoản để tạo bộ đề từ PDF!');
-                    window.showSection('home');
+                    window.openAuthModal();
                     return;
                 }
                 document.getElementById('pdf-deck-form').classList.remove('hidden');
