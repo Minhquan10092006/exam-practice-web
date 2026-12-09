@@ -2990,18 +2990,24 @@
                 if (state.isMaster) return;
                 state.testing = false;
                 clearInterval(state.timer);
-                try {
-                    await fetch('/api/security-breach', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            reason: reason,
-                            user: state.studentName,
-                            mssv: state.studentId,
-                            timestamp: new Date().toISOString()
-                        })
-                    });
-                } catch (e) { }
+                if (authToken) {
+                    try {
+                        await fetch('/api/security-breach', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Authorization': 'Bearer ' + authToken
+                            },
+                            body: JSON.stringify({
+                                token: authToken,
+                                reason: reason,
+                                user: state.studentName,
+                                mssv: state.studentId,
+                                timestamp: new Date().toISOString()
+                            })
+                        });
+                    } catch (e) { }
+                }
                 document.body.innerHTML = '<div style="background:#000;color:#f33;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:sans-serif;text-align:center;padding:20px;">' +
                     '<h1 style="font-size:3rem;text-shadow:0 0 20px red;">SYSTEM LOCKED</h1>' +
                     '<p style="color:#fff;font-size:1.2rem;margin-top:16px;">Phát hiện vi phạm: ' + reason + '</p>' +
@@ -3734,6 +3740,16 @@
                     devToolsOpens: state.devToolsOpens,
                     tabOuts: state.tabOuts
                 };
+
+                if (!authToken) {
+                    document.getElementById('ai-loading').classList.add('hidden');
+                    document.getElementById('ai-content').classList.remove('hidden');
+                    document.getElementById('ai-text').textContent = 'Hoàn thành bài thi thử từ bộ đề chia sẻ! Đăng nhập tài khoản để lưu lịch sử làm bài và tự động gom câu sai sang Flashcard.';
+                    var guestV = document.getElementById('ai-verdict');
+                    guestV.textContent = '✅ HOÀN THÀNH';
+                    guestV.className = 'verdict-clean';
+                    return;
+                }
 
                 try {
                     behaviorSummary.token = authToken;
@@ -4584,22 +4600,36 @@
             // ============================================================
             // 16. ADMIN MODULE
             // ============================================================
-            window.adminLogin = function () {
+            var adminQuestionsCache = [];
+
+            window.adminLogin = async function () {
                 var key = document.getElementById('admin-key-input').value.trim();
-                if (key === ADMIN_KEY) {
+                if (!key) { alert('Vui lòng nhập Admin key!'); return; }
+                try {
+                    var res = await fetch('/api/admin/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ admin_key: key })
+                    });
+                    var data = await safeJsonResponse(res);
+                    if (!res.ok || !data.admin_token) {
+                        alert('⛔ ' + (data.detail || 'Admin key không hợp lệ!'));
+                        return;
+                    }
+                    adminToken = data.admin_token;
                     adminAuthenticated = true;
                     document.getElementById('admin-auth').classList.add('hidden');
                     document.getElementById('admin-panel').classList.remove('hidden');
                     loadAdminQuestions();
                     loadAdminOrders();
                     liveLog('🔓 Admin panel unlocked', 'ok');
-                } else {
-                    alert('⛔ Admin key không hợp lệ!');
+                } catch (e) {
+                    alert('Lỗi kết nối server khi đăng nhập Admin: ' + e.message);
                 }
             };
 
             window.loadAdminQuestions = async function () {
-                if (!adminAuthenticated) return;
+                if (!adminAuthenticated || !adminToken) return;
                 var subject = document.getElementById('admin-subject-filter').value;
                 var search = document.getElementById('admin-search').value.trim();
 
@@ -4611,7 +4641,12 @@
                     var res = await fetch(url, {
                         headers: { 'Authorization': 'Bearer ' + adminToken }
                     });
-                    var questions = await res.json();
+                    var questions = await safeJsonResponse(res);
+                    if (!res.ok || !Array.isArray(questions)) {
+                        console.error('Admin load questions failed:', questions);
+                        return;
+                    }
+                    adminQuestionsCache = questions;
                     renderAdminTable(questions);
                 } catch (e) {
                     console.error('Error loading admin questions:', e);
@@ -4677,11 +4712,16 @@
             window.editAdminQuestion = async function (id) {
                 if (!id) return;
                 try {
-                    var res = await fetch('/api/admin/questions?search=' + encodeURIComponent(id), {
-                        headers: { 'Authorization': 'Bearer ' + adminToken }
-                    });
-                    var questions = await res.json();
-                    var q = questions.find(function (x) { return (x.id || x._id || x.q_id) === id; });
+                    var q = adminQuestionsCache.find(function (x) { return (x.id || x._id || x.q_id) === id; });
+                    if (!q) {
+                        var res = await fetch('/api/admin/questions?limit=500', {
+                            headers: { 'Authorization': 'Bearer ' + adminToken }
+                        });
+                        var questions = await safeJsonResponse(res);
+                        if (Array.isArray(questions)) {
+                            q = questions.find(function (x) { return (x.id || x._id || x.q_id) === id; });
+                        }
+                    }
                     if (!q) { alert('Không tìm thấy câu hỏi!'); return; }
 
                     document.getElementById('modal-title').textContent = 'Sửa câu hỏi';
@@ -5731,14 +5771,14 @@
                 state.ans = new Array(state.activeQs.length).fill(-1);
                 state.cur = 0;
                 state.testing = true;
-                state.tabOuts = 0; state.copies = 0; state.pastes = 0;
-                state.rClicks = 0; state.mouseLeaves = 0; state.devTools = 0; state.fastAnswers = 0;
+                state.tabOuts = 0; state.copyAttempts = 0; state.pasteAttempts = 0;
+                state.rightClicks = 0; state.mouseOuts = 0; state.devToolsOpens = 0; state.fastAnswers = 0;
                 state.threat = 0;
                 state.startTime = Date.now();
                 state.qStartTime = Date.now();
                 window.showSection('quiz');
-                if (typeof renderQuestion === 'function') renderQuestion();
-                if (typeof startTimer === 'function') startTimer();
+                loadQ();
+                startExamTimer();
             };
 
             window.launchSharedDeckPractice = async function () {
@@ -5756,7 +5796,7 @@
                     document.getElementById('prac-stats').classList.remove('hidden');
                     document.getElementById('prac-card').classList.remove('hidden');
                     document.getElementById('prac-summary').classList.add('hidden');
-                    if (typeof renderPracticeQ === 'function') renderPracticeQ();
+                    renderPractice();
                 } catch (e) {
                     alert('Lỗi tải đáp án luyện tập: ' + e.message);
                 }
