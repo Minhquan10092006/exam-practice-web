@@ -18,35 +18,38 @@
            SECTION 1: CSS CUSTOM PROPERTIES & THEME ENGINE
            ================================================================ */
         :root {
-            /* === EDUQUIZ-INSPIRED CLEAN LIGHT THEME (Default) === */
-            --bg-primary: #f5f7fb;
-            --bg-secondary: #ffffff;
-            --bg-card: #ffffff;
-            --bg-card-hover: #eff6ff;
-            --bg-nav: rgba(255, 255, 255, 0.94);
-            --border-primary: #e2e8f0;
-            --border-secondary: #eef2f6;
+            /* === ONTHIPRO PALETTE #1: QUIZ BLUE + GOLD (ui-ux-pro-max) === */
+            --bg-primary: #EFF6FF;
+            --bg-secondary: #FFFFFF;
+            --bg-card: #FFFFFF;
+            --bg-card-hover: #F1F5FD;
+            --bg-muted: #F1F5FD;
+            --bg-nav: rgba(255, 255, 255, 0.92);
+            --border-primary: #E4ECFC;
+            --border-secondary: #E4ECFC;
             --border-accent: rgba(37, 99, 235, 0.35);
-            --text-primary: #0f172a;
+            --text-primary: #0F172A;
             --text-secondary: #475569;
-            --text-muted: #64748b;
-            --neon-blue: #2563eb;
-            --neon-pink: #7c3aed;
+            --text-muted: #64748B;
+            --neon-blue: #2563EB;
+            --neon-pink: #7C3AED;
             --neon-green: #059669;
-            --neon-red: #dc2626;
-            --neon-yellow: #d97706;
-            --neon-orange: #ea580c;
-            --accent-1: #2563eb;
-            --accent-2: #7c3aed;
+            --neon-red: #DC2626;
+            --neon-yellow: #F59E0B;
+            --neon-orange: #D97706;
+            --accent-1: #2563EB;
+            --accent-2: #7C3AED;
             --accent-3: #059669;
-            --glass-bg: #ffffff;
-            --glass-border: #e2e8f0;
+            --accent-gold: #F59E0B;
+            --on-gold: #0F172A;
+            --glass-bg: #FFFFFF;
+            --glass-border: #E4ECFC;
             --glass-shadow: rgba(15, 23, 42, 0.06);
-            --scrollbar-color: #cbd5e1;
-            --matrix-color: #2563eb;
+            --scrollbar-color: #CBD5E1;
+            --matrix-color: #2563EB;
             --scanline-opacity: 0;
-            --gradient-1: linear-gradient(135deg, #2563eb, #4f46e5);
-            --gradient-2: linear-gradient(90deg, #2563eb, #7c3aed);
+            --gradient-1: linear-gradient(135deg, #2563EB, #1D4ED8);
+            --gradient-2: linear-gradient(90deg, #2563EB, #7C3AED);
             --gradient-border: linear-gradient(135deg, rgba(37, 99, 235, 0.35), rgba(124, 58, 237, 0.35));
             --particle-color: rgba(37, 99, 235, 0.12);
         }
@@ -265,6 +268,47 @@
         .cyber-font {
             font-family: 'Be Vietnam Pro', sans-serif !important;
             letter-spacing: -0.02em;
+        }
+
+        /* Craft-floor browser surfaces: selection, caret, focus-visible, tabular numerals, reduced-motion */
+        ::selection {
+            background: rgba(37, 99, 235, 0.18);
+            color: var(--text-primary);
+        }
+
+        input, textarea, select {
+            caret-color: var(--accent-1);
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid var(--accent-1);
+            outline-offset: 2px;
+        }
+
+        h1, h2, h3 {
+            text-wrap: balance;
+        }
+
+        .dash-big-num,
+        #timer-text,
+        #quiz-progress,
+        #fc-current,
+        #fc-total,
+        #integrity-score-num {
+            font-variant-numeric: tabular-nums;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
         }
 
         /* ================================================================
@@ -949,11 +993,13 @@
         }
 
         .review-card.correct {
-            border-left: 3px solid var(--neon-green);
+            border: 1px solid rgba(5, 150, 105, 0.35);
+            background: rgba(5, 150, 105, 0.05);
         }
 
         .review-card.wrong {
-            border-left: 3px solid var(--neon-red);
+            border: 1px solid rgba(220, 38, 38, 0.35);
+            background: rgba(220, 38, 38, 0.05);
         }
 
         /* ================================================================
@@ -1561,16 +1607,18 @@
                 <button id="nav-dashboard" onclick="showSection('dashboard')" class="nav-btn">Thống kê</button>
                 <button id="nav-manual" onclick="showSection('manual')" class="nav-btn">Hướng dẫn</button>
                 <button id="nav-admin" onclick="showSection('admin')" class="hidden">Admin</button>
-                <button id="nav-pdf-btn" onclick="openPdfDeckModal()" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"
-                    style="background:rgba(99,102,241,0.14);color:var(--accent-1);border:1px solid var(--border-accent);cursor:pointer;">
-                    📄 PDF → Quiz
+                <button id="nav-pdf-btn" onclick="openPdfDeckModal()" class="px-3.5 py-2 rounded-lg text-xs font-semibold transition-all inline-flex items-center gap-1.5"
+                    style="background:var(--bg-muted);color:var(--accent-1);border:1px solid var(--border-primary);cursor:pointer;min-height:36px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+                    <span>PDF → Quiz</span>
                 </button>
-                <button id="nav-pro-btn" onclick="openProModal()" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all"
-                    style="background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;cursor:pointer;border:none;box-shadow:0 4px 12px rgba(245,158,11,0.28);">
-                    👑 PRO
+                <button id="nav-pro-btn" onclick="openProModal()" class="px-3.5 py-2 rounded-lg text-xs font-bold transition-all inline-flex items-center gap-1.5"
+                    style="background:var(--accent-gold);color:var(--on-gold);cursor:pointer;border:none;min-height:36px;box-shadow:0 2px 8px rgba(245,158,11,0.28);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
+                    <span>Nâng cấp PRO</span>
                 </button>
-                <button id="nav-auth-btn" onclick="openAuthModal()" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all"
-                    style="background:var(--gradient-1);color:#fff;cursor:pointer;border:none;">
+                <button id="nav-auth-btn" onclick="openAuthModal()" class="px-4 py-2 rounded-lg text-xs font-bold transition-all"
+                    style="background:var(--accent-1);color:#FFFFFF;cursor:pointer;border:none;min-height:36px;">
                     Đăng nhập
                 </button>
                 <button id="theme-btn" class="theme-toggle" onclick="cycleTheme()">
@@ -1611,66 +1659,66 @@
         <section id="section-home" class="app-section section-visible text-left">
             <!-- FLAGSHIP 2-COLUMN HERO: EDUQUIZ STUDIO INSPIRED (EVEN CLEANER) -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2 pb-10">
-                <!-- Left Column: Value Prop + Search + Trust Strip -->
-                <div class="lg:col-span-6 space-y-5">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold"
-                        style="background:rgba(37,99,235,0.1);color:var(--accent-1);border:1px solid var(--border-accent);">
-                        ✨ AI Studio • Biến tài liệu PDF thành phòng thi trong 10 giây
-                    </div>
+                <!-- Left Column: Value Prop + Search + Clean Inline Workflow -->
+                <div class="lg:col-span-6 space-y-6">
                     <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight"
                         style="color:var(--text-primary)">
                         Ôn thi thông minh,<br>
-                        <span style="background:var(--gradient-2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">bứt phá điểm A</span> cùng cả lớp
+                        <span style="color:var(--accent-1)">bứt phá điểm A</span> cùng cả lớp
                     </h1>
-                    <p class="text-sm md:text-base leading-relaxed" style="color:var(--text-secondary)">
-                        Tải lên file PDF đề cương hoặc slide bài giảng, <b>ONTHIPRO</b> tự động tạo bộ đề trắc nghiệm chuẩn, sinh link chia sẻ cho cả lớp và gom câu sai sang Flashcard.
+                    <p class="text-sm md:text-base leading-relaxed max-w-xl" style="color:var(--text-secondary)">
+                        Tải lên đề cương PDF hoặc slide bài giảng, <b>ONTHIPRO</b> tự động tạo phòng thi trắc nghiệm chuẩn, sinh 1 link chia sẻ cho cả lớp và gom câu sai sang Flashcard.
                     </p>
 
                     <!-- Live Search Bar -->
                     <div class="flex items-center gap-2 p-2 rounded-2xl"
                         style="background:var(--bg-secondary);border:1px solid var(--border-primary);box-shadow:0 8px 24px var(--glass-shadow);">
-                        <span class="pl-3 text-base">🔍</span>
+                        <span class="pl-3 flex items-center" style="color:var(--text-muted)">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        </span>
                         <input type="text" id="home-deck-search" oninput="filterHomeDecks()"
                             placeholder="Tìm môn học, bộ đề PDF cộng đồng..."
                             class="flex-1 bg-transparent outline-none text-sm py-2" style="color:var(--text-primary)">
                         <button onclick="document.getElementById('home-subjects-grid').scrollIntoView({behavior:'smooth'})"
-                            class="px-4 py-2 rounded-xl text-xs font-bold"
-                            style="background:rgba(37,99,235,0.1);color:var(--accent-1);border:none;cursor:pointer;">
+                            class="px-4 py-2.5 rounded-xl text-xs font-bold"
+                            style="background:var(--bg-muted);color:var(--accent-1);border:1px solid var(--border-primary);cursor:pointer;">
                             Tìm đề
                         </button>
                     </div>
 
-                    <!-- 3-Step Workflow Strip -->
-                    <div class="grid grid-cols-3 gap-2.5 pt-1">
-                        <div class="p-3 rounded-xl" style="background:var(--bg-card);border:1px solid var(--border-primary);">
-                            <div class="text-xs font-extrabold" style="color:var(--accent-1)">01. Tải PDF</div>
-                            <div class="text-[11px] mt-0.5" style="color:var(--text-muted)">Đề cương, slide ≤ 5MB</div>
-                        </div>
-                        <div class="p-3 rounded-xl" style="background:var(--bg-card);border:1px solid var(--border-primary);">
-                            <div class="text-xs font-extrabold" style="color:var(--accent-2)">02. AI tạo đề</div>
-                            <div class="text-[11px] mt-0.5" style="color:var(--text-muted)">Tự tách câu & đáp án</div>
-                        </div>
-                        <div class="p-3 rounded-xl" style="background:var(--bg-card);border:1px solid var(--border-primary);">
-                            <div class="text-xs font-extrabold" style="color:var(--accent-3)">03. Gửi lớp</div>
-                            <div class="text-[11px] mt-0.5" style="color:var(--text-muted)">1 link cả lớp cùng thi</div>
-                        </div>
+                    <!-- Clean Inline Feature Points (no numbered boilerplate cards) -->
+                    <div class="flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs font-medium pt-1" style="color:var(--text-secondary)">
+                        <span class="inline-flex items-center gap-1.5">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent-1)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                            Đọc PDF tới 30MB ngay trên trình duyệt
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent-2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                            1 link chia sẻ cả lớp cùng thi
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent-3)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                            Tự gom câu sai sang Flashcard
+                        </span>
                     </div>
                 </div>
 
                 <!-- Right Column: Inline Interactive PDF-to-Quiz Studio Card -->
                 <div class="lg:col-span-6">
-                    <div class="glass-card" style="padding:24px;border-radius:22px;">
+                    <div class="glass-card" style="padding:24px;border-radius:20px;">
                         <div class="flex items-center justify-between mb-4">
-                            <div class="flex items-center gap-2">
-                                <span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm text-white font-bold"
-                                    style="background:var(--gradient-1);">📄</span>
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-9 h-9 rounded-xl flex items-center justify-center text-white shrink-0"
+                                    style="background:var(--accent-1);">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                                </span>
                                 <div>
-                                    <div class="text-sm font-extrabold" style="color:var(--text-primary)">Tạo phòng thi từ PDF / Đề cương</div>
-                                    <div class="text-[11px]" style="color:var(--text-muted)">Hỗ trợ .PDF, .TXT, .MD hoặc dán chữ trực tiếp</div>
+                                    <div class="text-sm font-bold" style="color:var(--text-primary)">Tạo phòng thi từ PDF / Đề cương</div>
+                                    <div class="text-xs" style="color:var(--text-muted)">Hỗ trợ .PDF, .TXT, .MD hoặc dán chữ trực tiếp</div>
                                 </div>
                             </div>
-                            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full"
-                                style="background:rgba(5,150,105,0.12);color:var(--neon-green);">AI STUDIO</span>
+                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full"
+                                style="background:rgba(124,58,237,0.1);color:var(--accent-2);">AI Studio</span>
                         </div>
 
                         <!-- Dropzone -->
@@ -1680,7 +1728,10 @@
                             ondragleave="this.classList.remove('drag-over')"
                             ondrop="handleHeroPdfDrop(event)">
                             <input type="file" id="hero-pdf-input" accept=".pdf,.txt,.md" class="hidden" onchange="handleHeroPdfSelect(event)">
-                            <div class="text-3xl mb-2">☁️</div>
+                            <div class="w-11 h-11 rounded-2xl mx-auto mb-2.5 flex items-center justify-center"
+                                style="background:var(--bg-muted);color:var(--accent-1);">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            </div>
                             <div id="hero-pdf-filename" class="text-sm font-bold mb-1" style="color:var(--text-primary)">
                                 Kéo thả file PDF vào đây hoặc bấm chọn file
                             </div>
@@ -1696,20 +1747,20 @@
                                 <div class="flex flex-wrap gap-1.5" id="hero-count-pills">
                                     <button type="button" class="pill-count-btn" onclick="selectHeroCount(10, this)">10 câu</button>
                                     <button type="button" class="pill-count-btn active" onclick="selectHeroCount(15, this)">15 câu</button>
-                                    <button type="button" class="pill-count-btn" onclick="selectHeroCount(25, this)">25 câu 👑</button>
-                                    <button type="button" class="pill-count-btn" onclick="selectHeroCount(40, this)">40 câu 👑</button>
+                                    <button type="button" class="pill-count-btn" onclick="selectHeroCount(25, this)">25 câu · PRO</button>
+                                    <button type="button" class="pill-count-btn" onclick="selectHeroCount(40, this)">40 câu · PRO</button>
                                 </div>
                             </div>
                         </div>
 
                         <div class="flex gap-2">
                             <button id="hero-pdf-go-btn" onclick="quickCreateFromHero()"
-                                class="btn-primary flex-1 py-3 text-xs md:text-sm font-bold rounded-xl">
-                                ✨ Tạo phòng thi ngay
+                                class="btn-primary flex-1 py-3 text-xs md:text-sm font-bold rounded-xl" style="min-height:44px;">
+                                Tạo phòng thi ngay
                             </button>
-                            <button onclick="openPdfDeckModal()" class="px-3.5 py-3 rounded-xl text-xs font-semibold"
-                                style="border:1px solid var(--border-primary);background:var(--bg-secondary);color:var(--text-secondary);cursor:pointer;">
-                                📝 Dán chữ
+                            <button onclick="openPdfDeckModal()" class="px-4 py-3 rounded-xl text-xs font-semibold"
+                                style="border:1px solid var(--border-primary);background:var(--bg-muted);color:var(--text-primary);cursor:pointer;min-height:44px;">
+                                Dán chữ
                             </button>
                         </div>
                     </div>
@@ -4983,22 +5034,24 @@
                         ? new Date(currentPlanInfo.pro_expires_at * 1000).toLocaleDateString('vi-VN')
                         : '';
                     if (btn) {
-                        btn.innerHTML = '👑 PRO ACTIVE';
-                        btn.style.background = 'linear-gradient(135deg,#00ff88,#00f2ff)';
+                        btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>PRO Active</span>';
+                        btn.style.background = 'var(--neon-green)';
+                        btn.style.color = '#FFFFFF';
                     }
                     if (banner) {
-                        banner.innerHTML = '🎉 Tài khoản của bạn đang ở gói <b style="color:var(--neon-green)">PRO 👑</b> (Hết hạn: <b>' + expDate + '</b>) — Đã mở khóa 100% ngân hàng đề!';
+                        banner.innerHTML = 'Tài khoản của bạn đang ở gói <b style="color:var(--neon-green)">PRO</b> (Hết hạn: <b>' + expDate + '</b>) — Đã mở khóa 100% ngân hàng đề và 15 bộ đề PDF/tháng.';
                     }
                     var freeBanner = document.getElementById('free-limit-banner');
                     if (freeBanner) freeBanner.classList.add('hidden');
                 } else {
                     var limitQ = info.free_question_limit || 15;
                     if (btn) {
-                        btn.innerHTML = '👑 Mở khóa FULL';
-                        btn.style.background = 'linear-gradient(135deg,#ffaa00,#ff00ff)';
+                        btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg><span>Nâng cấp PRO</span>';
+                        btn.style.background = 'var(--accent-gold)';
+                        btn.style.color = 'var(--on-gold)';
                     }
                     if (banner) {
-                        banner.innerHTML = 'Gói hiện tại: <b style="color:var(--accent-1)">FREE</b> — Học thử <b>' + limitQ + ' câu đầu tiên</b> mỗi môn. Nâng cấp PRO để mở khóa 100% ngân hàng đề!';
+                        banner.innerHTML = 'Gói hiện tại: <b style="color:var(--accent-1)">FREE</b> — Học thử <b>' + limitQ + ' câu đầu tiên</b> mỗi môn & 1 bộ đề PDF/tháng. Nâng cấp PRO để mở khóa toàn bộ!';
                     }
                 }
             }
