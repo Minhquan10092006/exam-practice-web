@@ -7,6 +7,7 @@
     <title>ONTHIPRO — Luyện Thi Trắc Nghiệm & Tạo Đề PDF AI</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -1683,7 +1684,7 @@
                             <div id="hero-pdf-filename" class="text-sm font-bold mb-1" style="color:var(--text-primary)">
                                 Kéo thả file PDF vào đây hoặc bấm chọn file
                             </div>
-                            <div class="text-xs" style="color:var(--text-muted)">Tối đa 5MB • Tự động nhận diện câu hỏi & đáp án</div>
+                            <div class="text-xs" style="color:var(--text-muted)">Hỗ trợ file tới 30MB • Đọc trực tiếp siêu nhanh, tự tách câu hỏi & đáp án</div>
                         </div>
 
                         <!-- Quick Title + Question Count Pills -->
@@ -2661,7 +2662,7 @@
                 </div>
 
                 <div>
-                    <label class="block text-[11px] cyber-font mb-1 uppercase" style="color:var(--accent-1)">Chọn file PDF / TXT / MD (tối đa 5MB)</label>
+                    <label class="block text-[11px] cyber-font mb-1 uppercase" style="color:var(--accent-1)">Chọn file PDF / TXT / MD (tối đa 30MB)</label>
                     <input type="file" id="pdf-deck-file" accept=".pdf,.txt,.md" class="cyber-input text-xs">
                 </div>
 
@@ -5267,6 +5268,51 @@
             var lastCreatedDeckId = '';
             var heroSelectedFile = null;
             var heroSelectedCount = 15;
+            var MAX_CLIENT_FILE_MB = 30;
+            var MAX_EXTRACTED_CHARS = 15500;
+
+            async function safeJsonResponse(res) {
+                var raw = await res.text();
+                try {
+                    return JSON.parse(raw);
+                } catch (e) {
+                    if (res.status === 413) {
+                        return { detail: 'Nội dung gửi lên quá lớn (vượt giới hạn 4.5MB của server). Vui lòng thử file nhỏ hơn hoặc dán nội dung chữ!' };
+                    }
+                    if (res.status === 504) {
+                        return { detail: 'AI xử lý quá lâu (timeout). Vui lòng giảm số câu hoặc thử lại!' };
+                    }
+                    return { detail: 'Server phản hồi không hợp lệ (HTTP ' + res.status + '). Vui lòng thử lại sau ít giây!' };
+                }
+            }
+
+            async function extractTextFromFileInBrowser(file) {
+                var name = (file.name || '').toLowerCase();
+                if (!name.endsWith('.pdf')) {
+                    var txt = await file.text();
+                    return txt.trim().slice(0, MAX_EXTRACTED_CHARS);
+                }
+                if (typeof window.pdfjsLib === 'undefined') {
+                    return null; // fallback to base64 if CDN blocked
+                }
+                window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+                    'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+                var arrayBuf = await file.arrayBuffer();
+                var pdf = await window.pdfjsLib.getDocument({ data: arrayBuf }).promise;
+                var parts = [];
+                var totalLen = 0;
+                for (var p = 1; p <= pdf.numPages; p++) {
+                    var page = await pdf.getPage(p);
+                    var content = await page.getTextContent();
+                    var pageText = content.items.map(function (it) { return it.str || ''; }).join(' ').trim();
+                    if (pageText) {
+                        parts.push(pageText);
+                        totalLen += pageText.length;
+                        if (totalLen >= MAX_EXTRACTED_CHARS) break;
+                    }
+                }
+                return parts.join('\n\n').slice(0, MAX_EXTRACTED_CHARS);
+            }
 
             window.selectHeroCount = function (count, btnEl) {
                 heroSelectedCount = count;
@@ -5278,7 +5324,7 @@
             window.handleHeroPdfSelect = function (event) {
                 var f = event.target.files && event.target.files[0];
                 if (!f) return;
-                if (f.size > 5 * 1024 * 1024) { alert('File quá lớn! Vui lòng chọn file dưới 5 MB.'); return; }
+                if (f.size > MAX_CLIENT_FILE_MB * 1024 * 1024) { alert('File quá lớn! Vui lòng chọn file dưới ' + MAX_CLIENT_FILE_MB + ' MB.'); return; }
                 heroSelectedFile = f;
                 document.getElementById('hero-pdf-filename').textContent = '✅ Đã chọn: ' + f.name + ' (' + (f.size / 1024).toFixed(0) + ' KB)';
             };
@@ -5288,7 +5334,7 @@
                 document.getElementById('hero-pdf-dropzone').classList.remove('drag-over');
                 var f = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
                 if (!f) return;
-                if (f.size > 5 * 1024 * 1024) { alert('File quá lớn! Vui lòng chọn file dưới 5 MB.'); return; }
+                if (f.size > MAX_CLIENT_FILE_MB * 1024 * 1024) { alert('File quá lớn! Vui lòng chọn file dưới ' + MAX_CLIENT_FILE_MB + ' MB.'); return; }
                 heroSelectedFile = f;
                 document.getElementById('hero-pdf-filename').textContent = '✅ Đã chọn: ' + f.name + ' (' + (f.size / 1024).toFixed(0) + ' KB)';
             };
@@ -5304,9 +5350,31 @@
                 }
                 var btn = document.getElementById('hero-pdf-go-btn');
                 btn.disabled = true;
-                btn.innerHTML = '⏳ AI ĐANG ĐỌC PDF & TẠO PHÒNG THI...';
+                btn.innerHTML = '⏳ ĐANG ĐỌC NỘI DUNG PDF...';
                 try {
-                    var fileB64 = await readFileAsBase64(heroSelectedFile);
+                    var extractedText = '';
+                    var fileB64 = '';
+                    try {
+                        var browserText = await extractTextFromFileInBrowser(heroSelectedFile);
+                        if (browserText !== null) {
+                            extractedText = browserText;
+                        } else if (heroSelectedFile.size <= 3 * 1024 * 1024) {
+                            fileB64 = await readFileAsBase64(heroSelectedFile);
+                        } else {
+                            alert('Không tải được trình đọc PDF. Vui lòng thử file dưới 3 MB hoặc bấm "📝 Dán chữ"!');
+                            return;
+                        }
+                    } catch (pdfErr) {
+                        alert('Không đọc được file PDF này (có thể file bị mã hóa hoặc hỏng). Hãy copy chữ bấm nút "📝 Dán chữ" nhé!');
+                        return;
+                    }
+
+                    if (!fileB64 && extractedText.length < 80) {
+                        alert('File PDF này có vẻ là dạng ảnh scan (không có lớp chữ). Vui lòng chọn PDF có thể bôi đen chữ hoặc bấm "📝 Dán chữ"!');
+                        return;
+                    }
+
+                    btn.innerHTML = '⏳ AI ĐANG TẠO PHÒNG THI...';
                     var title = (document.getElementById('hero-pdf-title').value || '').trim();
                     var res = await fetch('/api/decks/generate', {
                         method: 'POST',
@@ -5318,12 +5386,12 @@
                             title: title,
                             filename: heroSelectedFile.name,
                             file_b64: fileB64,
-                            raw_text: '',
+                            raw_text: extractedText,
                             num_questions: heroSelectedCount,
                             is_public: true
                         })
                     });
-                    var data = await res.json();
+                    var data = await safeJsonResponse(res);
                     if (res.status === 402) {
                         window.openProModal(data.detail);
                         return;
@@ -5396,21 +5464,39 @@
                     alert('Vui lòng chọn file PDF/TXT hoặc dán ít nhất 80 ký tự nội dung tài liệu!');
                     return;
                 }
-                if (file && file.size > 5 * 1024 * 1024) {
-                    alert('File quá lớn! Vui lòng chọn file dưới 5 MB.');
+                if (file && file.size > MAX_CLIENT_FILE_MB * 1024 * 1024) {
+                    alert('File quá lớn! Vui lòng chọn file dưới ' + MAX_CLIENT_FILE_MB + ' MB.');
                     return;
                 }
 
                 var btn = document.getElementById('pdf-deck-submit-btn');
                 btn.disabled = true;
-                btn.innerHTML = '⏳ AI ĐANG ĐỌC TÀI LIỆU & TẠO PHÒNG THI...';
+                btn.innerHTML = '⏳ ĐANG ĐỌC TÀI LIỆU & TẠO PHÒNG THI...';
 
                 try {
                     var fileB64 = '';
                     var filename = '';
+                    var finalRawText = rawText;
                     if (file) {
                         filename = file.name;
-                        fileB64 = await readFileAsBase64(file);
+                        try {
+                            var browserText = await extractTextFromFileInBrowser(file);
+                            if (browserText !== null) {
+                                finalRawText = browserText;
+                            } else if (file.size <= 3 * 1024 * 1024) {
+                                fileB64 = await readFileAsBase64(file);
+                            } else {
+                                alert('Không tải được trình đọc PDF. Vui lòng thử file dưới 3 MB hoặc dán nội dung chữ!');
+                                return;
+                            }
+                        } catch (pdfErr) {
+                            alert('Không đọc được file PDF này. Vui lòng thử file khác hoặc dán chữ trực tiếp!');
+                            return;
+                        }
+                        if (!fileB64 && finalRawText.length < 80) {
+                            alert('File PDF này có vẻ là dạng ảnh scan (không có lớp chữ). Hãy dùng PDF có chữ hoặc dán nội dung trực tiếp!');
+                            return;
+                        }
                     }
 
                     var res = await fetch('/api/decks/generate', {
@@ -5423,12 +5509,12 @@
                             title: title,
                             filename: filename,
                             file_b64: fileB64,
-                            raw_text: rawText,
+                            raw_text: finalRawText,
                             num_questions: numQuestions,
                             is_public: isPublic
                         })
                     });
-                    var data = await res.json();
+                    var data = await safeJsonResponse(res);
                     if (res.status === 402) {
                         window.closePdfDeckModal();
                         window.openProModal(data.detail);
