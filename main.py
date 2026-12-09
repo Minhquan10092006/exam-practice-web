@@ -290,20 +290,36 @@ def check_rate_limit(key: str, max_requests: int, window_seconds: int = 60):
     _rate_limit_buckets[key] = timestamps
 
 
+GEMINI_FALLBACK_MODELS = [
+    "gemini-2.5-flash-lite",
+    "gemini-2.5-flash",
+    "gemini-3.1-flash-lite-preview",
+]
+
+
 async def generate_ai_text(
     prompt: str,
-    model: str = "gemini-3.1-flash-lite-preview",
+    model: str | None = None,
     max_output_tokens: int = 4096,
 ) -> str:
-    """Gọi Gemini AI bằng thread pool để KHÔNG chặn event loop + giới hạn max_output_tokens."""
+    """Gọi Gemini AI qua thread pool + tự động fallback sang model dự phòng nếu dính 503/429."""
+    models_to_try = [model] + [m for m in GEMINI_FALLBACK_MODELS if m != model] if model else list(GEMINI_FALLBACK_MODELS)
     config = genai_types.GenerateContentConfig(max_output_tokens=max_output_tokens)
-    response = await asyncio.to_thread(
-        client_gemini.models.generate_content,
-        model=model,
-        contents=prompt,
-        config=config,
-    )
-    return response.text or ""
+    last_err = None
+    for m in models_to_try:
+        try:
+            response = await asyncio.to_thread(
+                client_gemini.models.generate_content,
+                model=m,
+                contents=prompt,
+                config=config,
+            )
+            if response and response.text:
+                return response.text
+        except Exception as e:
+            last_err = e
+            print(f"⚠️ Gemini model '{m}' lỗi ({type(e).__name__}): {str(e)[:120]} — thử model dự phòng...")
+    raise last_err or RuntimeError("Tất cả model Gemini dự phòng đều đang bận!")
 
 
 async def fetch_questions_map(q_ids: list[str]) -> dict[str, dict]:
