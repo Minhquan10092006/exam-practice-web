@@ -787,10 +787,11 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            font-family: 'Chakra Petch', sans-serif;
-            font-weight: 900;
-            font-size: 0.75rem;
-            color: #fff;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-weight: 800;
+            font-size: 0.78rem;
+            color: var(--text-primary);
+            font-variant-numeric: tabular-nums;
             white-space: nowrap;
         }
 
@@ -1883,21 +1884,26 @@
                 <div id="q-prog-wrap">
                     <div id="q-prog-fill"></div>
                 </div>
-                <div class="p-4 flex justify-between items-center"
-                    style="background:rgba(0,242,255,0.04);border-bottom:1px solid var(--border-primary)">
-                    <div class="cyber-font font-bold text-sm" style="color:var(--accent-1)" id="q-progress">FILE: 01/30
+                <div class="p-4 flex justify-between items-center gap-3 flex-wrap"
+                    style="background:var(--bg-muted);border-bottom:1px solid var(--border-primary)">
+                    <div class="flex items-center gap-3">
+                        <button onclick="exitQuizToHome()" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition"
+                            style="background:var(--bg-secondary);color:var(--text-secondary);border:1px solid var(--border-primary);cursor:pointer;">
+                            ← Trang chủ
+                        </button>
+                        <div class="font-bold text-sm" style="color:var(--accent-1)" id="q-progress">Câu 01/30</div>
                     </div>
                     <div class="flex items-center gap-3">
                         <div class="timer-ring">
                             <svg width="64" height="64" viewBox="0 0 64 64">
                                 <circle cx="32" cy="32" r="27"
-                                    style="fill:none;stroke:rgba(255,255,255,0.05);stroke-width:4" />
+                                    style="fill:none;stroke:var(--border-primary);stroke-width:4" />
                                 <circle id="timer-ring-fg" cx="32" cy="32" r="27"
-                                    style="fill:none;stroke:#00ff88;stroke-width:4;stroke-linecap:round;stroke-dasharray:169.6;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear,stroke .5s" />
+                                    style="fill:none;stroke:var(--neon-green);stroke-width:4;stroke-linecap:round;stroke-dasharray:169.6;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear,stroke .5s" />
                             </svg>
                             <div id="timer-num">45:00</div>
                         </div>
-                        <div class="text-[10px] cyber-font uppercase tracking-wider" style="color:var(--text-muted)">Exam<br>Timer</div>
+                        <div class="text-[11px] font-semibold" style="color:var(--text-muted)">Thời gian<br>còn lại</div>
                     </div>
                 </div>
                 <div class="p-6 md:p-8">
@@ -2854,35 +2860,30 @@
                 }
             }, 2000);
 
-            setInterval(function () {
-                if (!state.testing || state.isMaster) return;
-                try {
-                    const isNative = document.hasFocus.toString().includes('[native code]');
-                    const desc = Object.getOwnPropertyDescriptor(Document.prototype, 'visibilityState');
-                    const isProxy = desc && (!desc.get.toString().includes('[native code]'));
-                    if (!isNative || isProxy) kickUser('Prototype Tampering Detected (Hooking)');
-                } catch (e) { }
-            }, 3000);
-
             // ============================================================
-            // 5. EVENT LISTENERS (Tab switch, mouse leave, keyboard)
+            // 5. EVENT LISTENERS (Soft Focus Tracking — NO harsh lockout)
             // ============================================================
-            document.addEventListener('visibilitychange', function () {
+            var lastTabOutTs = 0;
+            function noteTabSwitch() {
                 if (!state.testing || state.isMaster) return;
-                if (document.hidden) {
-                    state.tabOuts++;
-                    liveLog(`🚨 CẢNH BÁO: Rời khỏi vùng thi! (Lần ${state.tabOuts})`, 'danger');
-                    updateSecStats(); updateThreatBar();
-                    if (state.tabOuts >= 3) kickUser('Rời cửa sổ quá 3 lần');
+                var now = Date.now();
+                if (now - lastTabOutTs < 1500) return; // chống đếm trùng visibilitychange + blur
+                lastTabOutTs = now;
+                state.tabOuts++;
+                updateSecStats(); updateThreatBar();
+                var warnEl = document.getElementById('q-warn');
+                if (warnEl) {
+                    warnEl.textContent = '💡 Đã chuyển tab ' + state.tabOuts + ' lần — giữ tập trung để kết quả sát thực tế nhất nhé!';
+                    warnEl.style.color = 'var(--neon-yellow)';
                 }
+            }
+
+            document.addEventListener('visibilitychange', function () {
+                if (document.hidden) noteTabSwitch();
             });
 
             window.addEventListener('blur', function () {
-                if (!state.testing || state.isMaster) return;
-                state.tabOuts++;
-                liveLog(`🚨 CẢNH BÁO: Rời khỏi vùng thi! (Lần ${state.tabOuts})`, 'danger');
-                updateSecStats(); updateThreatBar();
-                if (state.tabOuts >= 3) kickUser('Rời cửa sổ quá 3 lần');
+                noteTabSwitch();
             });
 
             document.addEventListener('mouseleave', function () {
@@ -2986,32 +2987,21 @@
                 return data.questions;
             }
 
-            async function kickUser(reason) {
-                if (state.isMaster) return;
+            window.exitQuizToHome = function () {
+                if (state.testing && !confirm('Bạn có chắc muốn thoát bài thi hiện tại và quay về Trang chủ?')) return;
                 state.testing = false;
+                state.submitting = false;
                 clearInterval(state.timer);
-                if (authToken) {
-                    try {
-                        await fetch('/api/security-breach', {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json',
-                                'Authorization': 'Bearer ' + authToken
-                            },
-                            body: JSON.stringify({
-                                token: authToken,
-                                reason: reason,
-                                user: state.studentName,
-                                mssv: state.studentId,
-                                timestamp: new Date().toISOString()
-                            })
-                        });
-                    } catch (e) { }
+                window.showSection('home');
+            };
+
+            async function kickUser(reason) {
+                // Đã gỡ bỏ màn hình khóa cứng SYSTEM LOCKED để thân thiện với sinh viên ôn thi
+                var warnEl = document.getElementById('q-warn');
+                if (warnEl) {
+                    warnEl.textContent = '💡 Lưu ý: ' + (reason || 'Nên tập trung làm bài để đánh giá chính xác.');
+                    warnEl.style.color = 'var(--neon-yellow)';
                 }
-                document.body.innerHTML = '<div style="background:#000;color:#f33;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:sans-serif;text-align:center;padding:20px;">' +
-                    '<h1 style="font-size:3rem;text-shadow:0 0 20px red;">SYSTEM LOCKED</h1>' +
-                    '<p style="color:#fff;font-size:1.2rem;margin-top:16px;">Phát hiện vi phạm: ' + reason + '</p>' +
-                    '<p style="color:#666;margin-top:20px;">Dữ liệu đã được gửi về máy chủ UET.</p></div>';
             }
 
             // ============================================================
@@ -3570,7 +3560,7 @@
                         // Color thresholds: green > 50%, yellow > 20%, red <= 20%
                         var greenThreshold = maxTime * 0.5;
                         var yellowThreshold = maxTime * 0.2;
-                        ring.style.stroke = state.time > greenThreshold ? '#00ff88' : state.time > yellowThreshold ? '#ffaa00' : '#ff3333';
+                        ring.style.stroke = state.time > greenThreshold ? 'var(--neon-green)' : state.time > yellowThreshold ? 'var(--neon-yellow)' : 'var(--neon-red)';
                     }
                     if (numEl) {
                         numEl.textContent = formatTime(state.time);
