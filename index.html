@@ -3433,6 +3433,7 @@
                     state.activeQs = [].concat(selectedMcq, selectedFill).sort(function () { return 0.5 - Math.random(); });
                     state.cur = 0;
                     state.ans = [];
+                    state.submitting = false;
                     state.tabOuts = 0; state.copyAttempts = 0; state.pasteAttempts = 0;
                     state.rightClicks = 0; state.mouseOuts = 0; state.fastAnswers = 0;
                     state.devToolsOpens = 0;
@@ -3451,6 +3452,7 @@
             };
 
             window.handleNext = function () {
+                if (state.submitting || state.cur >= state.activeQs.length) return;
                 var currentQ = state.activeQs[state.cur];
                 var q_id = currentQ.q_id || ('offline-' + state.cur);
                 var isFill = currentQ.type === 'short_answer';
@@ -3462,7 +3464,7 @@
                     val = textarea ? textarea.value.trim() : '';
                 } else {
                     var sel = document.querySelector('input[name="opt"]:checked');
-                    val = sel ? parseInt(sel.value) : -1;
+                    val = sel ? parseInt(sel.value, 10) : -1;
                 }
 
                 var duration = (Date.now() - state.questionStartTime) / 1000;
@@ -3474,13 +3476,19 @@
                     updateThreatBar();
                 }
 
-                state.ans.push(val);
+                // Gán đúng theo chỉ số câu hỏi (tránh lệch mảng nếu state.ans đã khởi tạo sẵn)
+                state.ans[state.cur] = val;
 
-                fetch('/api/submit-choice', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ token: authToken, q_id: q_id, choice: val, mssv: state.studentId, type: isFill ? 'short_answer' : 'multiple_choice' })
-                }).catch(function () { });
+                if (authToken) {
+                    fetch('/api/submit-choice', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': 'Bearer ' + authToken
+                        },
+                        body: JSON.stringify({ token: authToken, q_id: q_id, choice: val, mssv: state.studentId, type: isFill ? 'short_answer' : 'multiple_choice' })
+                    }).catch(function () { });
+                }
 
                 state.cur++;
                 loadQ();
@@ -3566,7 +3574,7 @@
                     }
                     if (numEl) {
                         numEl.textContent = formatTime(state.time);
-                        numEl.style.color = state.time > (maxTime * 0.2) ? '#fff' : '#ff3333';
+                        numEl.style.color = state.time > (maxTime * 0.2) ? 'var(--text-primary)' : 'var(--neon-red)';
                         // Add pulsing effect when time is low
                         if (state.time <= 60) {
                             numEl.style.animation = 'pulse-ring 1s ease-in-out infinite';
@@ -3593,12 +3601,14 @@
             }
 
             async function finish() {
+                if (state.submitting) return;
+                state.submitting = true;
                 state.testing = false;
                 clearInterval(state.timer);
 
                 // Gửi tất cả câu trả lời lên server để chấm điểm SERVER-SIDE
                 var answersPayload = state.activeQs.map(function (q, i) {
-                    return { q_id: q.q_id, choice: state.ans[i] };
+                    return { q_id: q.q_id, choice: state.ans[i] !== undefined ? state.ans[i] : -1 };
                 });
 
                 try {
@@ -3607,16 +3617,20 @@
                         : '/api/grade-quiz';
                     var response = await fetch(gradeUrl, {
                         method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
+                        headers: Object.assign(
+                            { 'Content-Type': 'application/json' },
+                            authToken ? { 'Authorization': 'Bearer ' + authToken } : {}
+                        ),
                         body: JSON.stringify({
                             token: authToken,
                             subject: state.currentSubject,
                             answers: answersPayload
                         })
                     });
-                    var gradeResult = await response.json();
+                    var gradeResult = await safeJsonResponse(response);
 
                     if (!response.ok || gradeResult.error) {
+                        state.submitting = false;
                         alert('Server báo lỗi: ' + (gradeResult.detail || gradeResult.error || 'Unknown'));
                         return;
                     }
@@ -3693,12 +3707,16 @@
                         setTimeout(function () { ringFg.style.strokeDashoffset = 490.1 * (1 - pct); }, 200);
                     }
 
-                    var cnt = 0;
-                    var si = setInterval(function () {
-                        cnt++;
-                        if (scoreEl) scoreEl.textContent = cnt + '/' + total;
-                        if (cnt >= correct) clearInterval(si);
-                    }, 60);
+                    if (correct <= 0) {
+                        if (scoreEl) scoreEl.textContent = '0/' + total;
+                    } else {
+                        var cnt = 0;
+                        var si = setInterval(function () {
+                            cnt++;
+                            if (scoreEl) scoreEl.textContent = cnt + '/' + total;
+                            if (cnt >= correct) clearInterval(si);
+                        }, 60);
+                    }
 
                     document.getElementById('res-review').innerHTML = reviewHtml;
                     document.getElementById('r-tabout').textContent = state.tabOuts;
@@ -3718,6 +3736,7 @@
                     });
 
                 } catch (error) {
+                    state.submitting = false;
                     console.error('Lỗi hoàn thành bài thi:', error);
                     alert('Có lỗi xảy ra khi xử lý kết quả!');
                 }
@@ -4115,7 +4134,7 @@
                 var opts = document.querySelectorAll('#prac-options .practice-opt');
                 opts.forEach(function (o) { o.classList.add('p-disabled'); });
 
-                var isCorrect = (idx === correct);
+                var isCorrect = (Number(idx) === Number(correct));
                 if (isCorrect) {
                     opts[idx].classList.add('p-correct');
                     pracState.correct++; pracState.streak++;
@@ -5768,7 +5787,8 @@
                 state.studentName = authName || 'Khách';
                 state.studentId = authMsv || 'GUEST';
                 state.activeQs = activeSharedDeck.questions.slice();
-                state.ans = new Array(state.activeQs.length).fill(-1);
+                state.ans = [];
+                state.submitting = false;
                 state.cur = 0;
                 state.testing = true;
                 state.tabOuts = 0; state.copyAttempts = 0; state.pasteAttempts = 0;

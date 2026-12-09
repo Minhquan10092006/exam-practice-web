@@ -792,7 +792,12 @@ async def grade_quiz(
                 })
             else:
                 correct_choice = q.get("answer", q.get("ans"))
-                is_correct = (user_choice == correct_choice)
+                is_correct = (
+                    user_choice is not None
+                    and user_choice != -1
+                    and correct_choice is not None
+                    and str(user_choice).strip() == str(correct_choice).strip()
+                )
                 if is_correct:
                     correct += 1
                 results.append({
@@ -1896,7 +1901,11 @@ async def grade_shared_deck(
             })
             continue
         correct_choice = q.get("answer", 0)
-        is_correct = (user_choice == correct_choice)
+        is_correct = (
+            user_choice is not None
+            and user_choice != -1
+            and str(user_choice).strip() == str(correct_choice).strip()
+        )
         if is_correct:
             correct += 1
         results.append({
